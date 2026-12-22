@@ -1,0 +1,29 @@
+{
+  "name": "厄尔尼诺农产品投资雷达 (AEIT)",
+  "short_name": "厄尔尼诺雷达",
+  "description": "2026–2027 全球超强厄尔尼诺农产品投资监测终端：AEIT 双轴温度计、五级因果传导沙盘、全球权威气象与 CFTC 自动更新、中美双轨策略风控。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d12",
+  "theme_color": "#090d12",
+  "icons": [
+    {
+      "src": "./icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

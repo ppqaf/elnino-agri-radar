@@ -1,0 +1,2384 @@
+{
+  "meta": {
+    "app_name": "厄尔尼诺农产品投资监测雷达 (AEIT)",
+    "version": "1.0.0",
+    "generated_at_utc": "2026-12-22T16:16:38Z",
+    "generated_at_cst": "2026-12-23 00:16 CST",
+    "report_baseline_date": "2026-12-22",
+    "live_engines_ok": 13,
+    "live_engines_total": 13,
+    "yf_live_quotes": 19,
+    "cn_live_quotes": 5,
+    "cftc_as_of": "2026-12-16",
+    "repo": "ppqaf/elnino-agri-radar"
+  },
+  "aeit_summary": {
+    "composite_temp": 65.7,
+    "physical_temp": 70.3,
+    "market_temp": 47.4,
+    "alpha_gap": 22.9,
+    "zone": "过热/主升 (60–80°C)",
+    "q1_count": 4,
+    "q2_count": 2,
+    "headline_verdict": "物理冲击 70.3°C vs 市场定价 47.4°C，形成 +22.9°C「高实低价」左侧预期差；2027 H1 锚定棕榈油/白糖/可可/罗布斯塔左侧兑现，H2 顺应太平洋相变切换至玉米/大豆拉尼娜接力。"
+  },
+  "backtest_stats": {
+    "sample_desc": "2015–16 & 2023–24 双周期 · 10大核心品种 · 190个季度截面（110个完整4Q远期样本）",
+    "q1_avg_4q": "+28.1%",
+    "q1_median_4q": "+23.5%",
+    "q1_win_rate_4q": "86.4%",
+    "q1_win_rate_2q": "92.0%",
+    "q1_false_pos_gt5_drop": "0.0%",
+    "long_short_spread": "+29.1 pct",
+    "cool_avg_4q": "-1.0%",
+    "exhaustion_2q_win": "33.3%",
+    "weight_presets": [
+      {
+        "id": "baseline",
+        "name": "官方基准",
+        "weights": [
+          0.25,
+          0.25,
+          0.3,
+          0.2
+        ],
+        "q1_4q": "+28.1%",
+        "win": "86.4%",
+        "spread": "+29.1%"
+      },
+      {
+        "id": "fund_heavy",
+        "name": "基本面加重",
+        "weights": [
+          0.2,
+          0.2,
+          0.4,
+          0.2
+        ],
+        "q1_4q": "+29.4%",
+        "win": "87.0%",
+        "spread": "+34.6%"
+      },
+      {
+        "id": "clim_heavy",
+        "name": "气候加重",
+        "weights": [
+          0.35,
+          0.25,
+          0.25,
+          0.15
+        ],
+        "q1_4q": "+30.3%",
+        "win": "86.4%",
+        "spread": "+26.6%"
+      },
+      {
+        "id": "equal",
+        "name": "四维等权",
+        "weights": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "q1_4q": "+28.8%",
+        "win": "86.4%",
+        "spread": "+30.2%"
+      }
+    ]
+  },
+  "climate": {
+    "wksst": {
+      "status": "live",
+      "source_name": "NOAA CPC Weekly SST (OISSTv2.1)",
+      "source_url": "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for",
+      "as_of": "2026-12-16",
+      "nino12": 6.0,
+      "nino3": 4.9,
+      "nino34": 3.6,
+      "nino4": 1.4,
+      "nino34_peak_recent": 3.6,
+      "nino12_peak_recent": 6.4,
+      "weeks_ge_3": 14,
+      "series": [
+        {
+          "date": "2026-06-24",
+          "nino12": 3.1,
+          "nino3": 2.0,
+          "nino34": 1.8,
+          "nino4": 1.2
+        },
+        {
+          "date": "2026-07-01",
+          "nino12": 3.3,
+          "nino3": 2.0,
+          "nino34": 1.7,
+          "nino4": 1.1
+        },
+        {
+          "date": "2026-07-08",
+          "nino12": 3.3,
+          "nino3": 2.2,
+          "nino34": 2.0,
+          "nino4": 1.2
+        },
+        {
+          "date": "2026-07-15",
+          "nino12": 3.7,
+          "nino3": 2.3,
+          "nino34": 2.1,
+          "nino4": 1.1
+        },
+        {
+          "date": "2026-07-22",
+          "nino12": 3.6,
+          "nino3": 2.5,
+          "nino34": 2.2,
+          "nino4": 1.0
+        },
+        {
+          "date": "2026-07-29",
+          "nino12": 3.8,
+          "nino3": 2.8,
+          "nino34": 2.4,
+          "nino4": 1.0
+        },
+        {
+          "date": "2026-08-05",
+          "nino12": 4.0,
+          "nino3": 3.0,
+          "nino34": 2.5,
+          "nino4": 1.0
+        },
+        {
+          "date": "2026-08-12",
+          "nino12": 4.1,
+          "nino3": 3.2,
+          "nino34": 2.6,
+          "nino4": 1.0
+        },
+        {
+          "date": "2026-08-19",
+          "nino12": 4.0,
+          "nino3": 3.2,
+          "nino34": 2.6,
+          "nino4": 0.8
+        },
+        {
+          "date": "2026-08-26",
+          "nino12": 4.2,
+          "nino3": 3.3,
+          "nino34": 2.6,
+          "nino4": 0.9
+        },
+        {
+          "date": "2026-09-02",
+          "nino12": 4.4,
+          "nino3": 3.5,
+          "nino34": 2.8,
+          "nino4": 1.0
+        },
+        {
+          "date": "2026-09-09",
+          "nino12": 4.6,
+          "nino3": 3.7,
+          "nino34": 2.8,
+          "nino4": 0.8
+        },
+        {
+          "date": "2026-09-16",
+          "nino12": 4.7,
+          "nino3": 3.8,
+          "nino34": 3.0,
+          "nino4": 1.0
+        },
+        {
+          "date": "2026-09-23",
+          "nino12": 4.9,
+          "nino3": 4.0,
+          "nino34": 3.1,
+          "nino4": 1.1
+        },
+        {
+          "date": "2026-09-30",
+          "nino12": 5.3,
+          "nino3": 4.1,
+          "nino34": 3.2,
+          "nino4": 1.3
+        },
+        {
+          "date": "2026-10-07",
+          "nino12": 5.3,
+          "nino3": 4.1,
+          "nino34": 3.2,
+          "nino4": 1.3
+        },
+        {
+          "date": "2026-10-14",
+          "nino12": 5.2,
+          "nino3": 4.2,
+          "nino34": 3.2,
+          "nino4": 1.1
+        },
+        {
+          "date": "2026-10-21",
+          "nino12": 5.3,
+          "nino3": 4.4,
+          "nino34": 3.3,
+          "nino4": 1.1
+        },
+        {
+          "date": "2026-10-28",
+          "nino12": 5.5,
+          "nino3": 4.4,
+          "nino34": 3.4,
+          "nino4": 1.4
+        },
+        {
+          "date": "2026-11-04",
+          "nino12": 5.5,
+          "nino3": 4.3,
+          "nino34": 3.3,
+          "nino4": 1.4
+        },
+        {
+          "date": "2026-11-11",
+          "nino12": 5.4,
+          "nino3": 4.3,
+          "nino34": 3.2,
+          "nino4": 1.3
+        },
+        {
+          "date": "2026-11-18",
+          "nino12": 5.8,
+          "nino3": 4.7,
+          "nino34": 3.3,
+          "nino4": 1.4
+        },
+        {
+          "date": "2026-11-25",
+          "nino12": 6.1,
+          "nino3": 4.8,
+          "nino34": 3.4,
+          "nino4": 1.5
+        },
+        {
+          "date": "2026-12-02",
+          "nino12": 6.4,
+          "nino3": 4.9,
+          "nino34": 3.5,
+          "nino4": 1.4
+        },
+        {
+          "date": "2026-12-09",
+          "nino12": 6.4,
+          "nino3": 4.8,
+          "nino34": 3.6,
+          "nino4": 1.4
+        },
+        {
+          "date": "2026-12-16",
+          "nino12": 6.0,
+          "nino3": 4.9,
+          "nino34": 3.6,
+          "nino4": 1.4
+        }
+      ]
+    },
+    "roni": {
+      "status": "live",
+      "source_name": "NOAA CPC Official RONI (ERSSTv6)",
+      "source_url": "https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt",
+      "season": "SON 2026",
+      "value": 2.15,
+      "prev_value": 2.01,
+      "series": [
+        {
+          "season": "OND 2024",
+          "yr": 2024,
+          "code": "OND",
+          "value": -0.88
+        },
+        {
+          "season": "NDJ 2024",
+          "yr": 2024,
+          "code": "NDJ",
+          "value": -1.05
+        },
+        {
+          "season": "DJF 2025",
+          "yr": 2025,
+          "code": "DJF",
+          "value": -1.1
+        },
+        {
+          "season": "JFM 2025",
+          "yr": 2025,
+          "code": "JFM",
+          "value": -0.85
+        },
+        {
+          "season": "FMA 2025",
+          "yr": 2025,
+          "code": "FMA",
+          "value": -0.66
+        },
+        {
+          "season": "MAM 2025",
+          "yr": 2025,
+          "code": "MAM",
+          "value": -0.5
+        },
+        {
+          "season": "AMJ 2025",
+          "yr": 2025,
+          "code": "AMJ",
+          "value": -0.48
+        },
+        {
+          "season": "MJJ 2025",
+          "yr": 2025,
+          "code": "MJJ",
+          "value": -0.36
+        },
+        {
+          "season": "JJA 2025",
+          "yr": 2025,
+          "code": "JJA",
+          "value": -0.41
+        },
+        {
+          "season": "JAS 2025",
+          "yr": 2025,
+          "code": "JAS",
+          "value": -0.59
+        },
+        {
+          "season": "ASO 2025",
+          "yr": 2025,
+          "code": "ASO",
+          "value": -0.78
+        },
+        {
+          "season": "SON 2025",
+          "yr": 2025,
+          "code": "SON",
+          "value": -0.93
+        },
+        {
+          "season": "OND 2025",
+          "yr": 2025,
+          "code": "OND",
+          "value": -0.98
+        },
+        {
+          "season": "NDJ 2025",
+          "yr": 2025,
+          "code": "NDJ",
+          "value": -1.04
+        },
+        {
+          "season": "DJF 2026",
+          "yr": 2026,
+          "code": "DJF",
+          "value": -0.91
+        },
+        {
+          "season": "JFM 2026",
+          "yr": 2026,
+          "code": "JFM",
+          "value": -0.76
+        },
+        {
+          "season": "FMA 2026",
+          "yr": 2026,
+          "code": "FMA",
+          "value": -0.44
+        },
+        {
+          "season": "MAM 2026",
+          "yr": 2026,
+          "code": "MAM",
+          "value": -0.04
+        },
+        {
+          "season": "AMJ 2026",
+          "yr": 2026,
+          "code": "AMJ",
+          "value": 0.49
+        },
+        {
+          "season": "MJJ 2026",
+          "yr": 2026,
+          "code": "MJJ",
+          "value": 0.97
+        },
+        {
+          "season": "JJA 2026",
+          "yr": 2026,
+          "code": "JJA",
+          "value": 1.36
+        },
+        {
+          "season": "JAS 2026",
+          "yr": 2026,
+          "code": "JAS",
+          "value": 1.69
+        },
+        {
+          "season": "ASO 2026",
+          "yr": 2026,
+          "code": "ASO",
+          "value": 2.01
+        },
+        {
+          "season": "SON 2026",
+          "yr": 2026,
+          "code": "SON",
+          "value": 2.15
+        }
+      ],
+      "historical_peaks": {
+        "1982-83": 2.4,
+        "1997-98": 2.3,
+        "2015-16": 2.3,
+        "2023-24": 1.42
+      }
+    },
+    "oni": {
+      "status": "live",
+      "source_name": "NOAA CPC Legacy ONI (3-mo Niño 3.4)",
+      "source_url": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+      "season": "SON 2026",
+      "value": 2.73
+    },
+    "heat": {
+      "status": "live",
+      "source_name": "NOAA CPC Subsurface Heat Content (0-300m)",
+      "source_url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ocean/index/heat_content_index.txt",
+      "as_of": "2026-11",
+      "eq_180_100w": 2.43,
+      "eq_all": 1.67,
+      "peak_recent": 2.93,
+      "series": [
+        {
+          "date": "2025-06",
+          "eq_all": 0.36,
+          "eq_180_100w": 0.31,
+          "eq_160e_80w": 0.33
+        },
+        {
+          "date": "2025-07",
+          "eq_all": 0.14,
+          "eq_180_100w": 0.05,
+          "eq_160e_80w": -0.05
+        },
+        {
+          "date": "2025-08",
+          "eq_all": -0.04,
+          "eq_180_100w": -0.21,
+          "eq_160e_80w": -0.38
+        },
+        {
+          "date": "2025-09",
+          "eq_all": -0.11,
+          "eq_180_100w": -0.4,
+          "eq_160e_80w": -0.63
+        },
+        {
+          "date": "2025-10",
+          "eq_all": -0.01,
+          "eq_180_100w": -0.29,
+          "eq_160e_80w": -0.41
+        },
+        {
+          "date": "2025-11",
+          "eq_all": -0.02,
+          "eq_180_100w": -0.33,
+          "eq_160e_80w": -0.46
+        },
+        {
+          "date": "2025-12",
+          "eq_all": 0.26,
+          "eq_180_100w": 0.01,
+          "eq_160e_80w": -0.03
+        },
+        {
+          "date": "2026-01",
+          "eq_all": 0.64,
+          "eq_180_100w": 0.45,
+          "eq_160e_80w": 0.49
+        },
+        {
+          "date": "2026-02",
+          "eq_all": 1.08,
+          "eq_180_100w": 1.02,
+          "eq_160e_80w": 1.15
+        },
+        {
+          "date": "2026-03",
+          "eq_all": 1.38,
+          "eq_180_100w": 1.39,
+          "eq_160e_80w": 1.36
+        },
+        {
+          "date": "2026-04",
+          "eq_all": 1.85,
+          "eq_180_100w": 2.07,
+          "eq_160e_80w": 2.24
+        },
+        {
+          "date": "2026-05",
+          "eq_all": 1.67,
+          "eq_180_100w": 1.97,
+          "eq_160e_80w": 1.99
+        },
+        {
+          "date": "2026-06",
+          "eq_all": 1.79,
+          "eq_180_100w": 2.14,
+          "eq_160e_80w": 2.26
+        },
+        {
+          "date": "2026-07",
+          "eq_all": 2.03,
+          "eq_180_100w": 2.5,
+          "eq_160e_80w": 2.96
+        },
+        {
+          "date": "2026-08",
+          "eq_all": 2.19,
+          "eq_180_100w": 2.77,
+          "eq_160e_80w": 3.23
+        },
+        {
+          "date": "2026-09",
+          "eq_all": 2.23,
+          "eq_180_100w": 2.93,
+          "eq_160e_80w": 3.39
+        },
+        {
+          "date": "2026-10",
+          "eq_all": 2.12,
+          "eq_180_100w": 2.91,
+          "eq_160e_80w": 3.31
+        },
+        {
+          "date": "2026-11",
+          "eq_all": 1.67,
+          "eq_180_100w": 2.43,
+          "eq_160e_80w": 2.6
+        }
+      ]
+    },
+    "mei": {
+      "status": "live",
+      "source_name": "NOAA PSL MEI.v2 (Multivariate ENSO)",
+      "source_url": "https://psl.noaa.gov/enso/mei/data/meiv2.data",
+      "as_of": "2026 ON",
+      "value": 2.63
+    },
+    "soi": {
+      "status": "live",
+      "source_name": "NOAA CPC Standardized SOI",
+      "source_url": "https://www.cpc.ncep.noaa.gov/data/indices/soi",
+      "as_of": "2026-11",
+      "value": -1.1,
+      "recent_4m": [
+        -1.1,
+        -2.0,
+        -1.1,
+        -1.1
+      ]
+    },
+    "pdo": {
+      "status": "live",
+      "source_name": "NOAA NCEI PDO (ERSSTv5)",
+      "source_url": "https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.pdo.dat",
+      "as_of": "2026-11",
+      "value": -1.55
+    },
+    "noaa_disc": {
+      "status": "live",
+      "source_name": "NOAA CPC ENSO Diagnostic Discussion",
+      "source_url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+      "date": "2026-12-10",
+      "alert_status": "El Niño Advisory",
+      "synopsis": "A strong-to-very strong El Niño is likely through January-March 2027 (remaining greater than an 81% chance), before weakening through the Northern Hemisphere spring.",
+      "jfm_strong_prob": 81,
+      "amj_neutral_prob": 58,
+      "jas_lanina_prob": 51
+    },
+    "bom": {
+      "status": "live",
+      "source_name": "Australian BoM Climate Driver Update",
+      "source_url": "https://www.bom.gov.au/climate/enso/",
+      "as_of": "2026-12-22",
+      "bom_nino34_rel": 2.9,
+      "iod": 0.26,
+      "iod_status": "中性回落 (10月峰 +0.88°C)",
+      "soi_30d": -9.9,
+      "headline": "El Niño active at strong peak; positive IOD weakening to neutral."
+    }
+  },
+  "cftc": {
+    "status": "live",
+    "source_name": "CFTC Disaggregated COT (ISO自然周去重·适配一周双更)",
+    "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+    "as_of": "2026-12-16",
+    "items": {
+      "arabica": {
+        "code": "083731",
+        "label": "ICE 阿拉比卡咖啡",
+        "date": "2026-12-16",
+        "mm_net": 507,
+        "wow_change": -1194,
+        "oi": 171621,
+        "pct_52w": 0.0,
+        "pct_3y": 0.0,
+        "iso_weeks_count": 156
+      },
+      "corn": {
+        "code": "002602",
+        "label": "CBOT 玉米",
+        "date": "2026-12-16",
+        "mm_net": -203136,
+        "wow_change": -75895,
+        "oi": 2331259,
+        "pct_52w": 0.0,
+        "pct_3y": 19.2,
+        "iso_weeks_count": 156
+      },
+      "soybeans": {
+        "code": "005602",
+        "label": "CBOT 大豆",
+        "date": "2026-12-16",
+        "mm_net": 112920,
+        "wow_change": -4441,
+        "oi": 1182453,
+        "pct_52w": 40.2,
+        "pct_3y": 66.1,
+        "iso_weeks_count": 156
+      },
+      "soybean_oil": {
+        "code": "007601",
+        "label": "CBOT 豆油 (棕榈油替代代理)",
+        "date": "2026-12-16",
+        "mm_net": -4998,
+        "wow_change": -4226,
+        "oi": 681540,
+        "pct_52w": 26.4,
+        "pct_3y": 37.3,
+        "iso_weeks_count": 156
+      },
+      "wheat": {
+        "code": "001602",
+        "label": "CBOT SRW 小麦",
+        "date": "2026-12-16",
+        "mm_net": -86163,
+        "wow_change": -6918,
+        "oi": 638858,
+        "pct_52w": 19.6,
+        "pct_3y": 28.8,
+        "iso_weeks_count": 156
+      },
+      "cotton": {
+        "code": "033661",
+        "label": "ICE #2 棉花",
+        "date": "2026-12-16",
+        "mm_net": 85814,
+        "wow_change": 15658,
+        "oi": 466444,
+        "pct_52w": 88.2,
+        "pct_3y": 88.3,
+        "iso_weeks_count": 156
+      },
+      "rice": {
+        "code": "039601",
+        "label": "CBOT 糙米",
+        "date": "2026-12-16",
+        "mm_net": 3899,
+        "wow_change": -124,
+        "oi": 15993,
+        "pct_52w": 97.6,
+        "pct_3y": 91.8,
+        "iso_weeks_count": 156
+      },
+      "cocoa": {
+        "code": "073732",
+        "label": "ICE 纽约可可",
+        "date": "2026-12-16",
+        "mm_net": -19335,
+        "wow_change": -3107,
+        "oi": 204241,
+        "pct_52w": 31.3,
+        "pct_3y": 8.1,
+        "iso_weeks_count": 156
+      },
+      "sugar": {
+        "code": "080732",
+        "label": "ICE #11 原糖",
+        "date": "2026-12-16",
+        "mm_net": 121140,
+        "wow_change": -14844,
+        "oi": 1356654,
+        "pct_52w": 71.4,
+        "pct_3y": 71.4,
+        "iso_weeks_count": 156
+      }
+    }
+  },
+  "markets": {
+    "brent": {
+      "symbol": "BZ=F",
+      "label": "布伦特原油",
+      "unit": "USD/bbl",
+      "price": 91.38,
+      "chg_1d_pct": 3.15,
+      "chg_1m_pct": 4.2,
+      "yoy_pct": 47.2,
+      "pct_52w": 68.0,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
+    },
+    "wti": {
+      "symbol": "CL=F",
+      "label": "WTI 原油",
+      "unit": "USD/bbl",
+      "price": 84.65,
+      "chg_1d_pct": 3.65,
+      "chg_1m_pct": 3.5,
+      "yoy_pct": 41.8,
+      "pct_52w": 64.0,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/CL%3DF"
+    },
+    "corn": {
+      "symbol": "ZC=F",
+      "label": "CBOT 玉米",
+      "unit": "USc/bu",
+      "price": 440.95,
+      "chg_1d_pct": -1.74,
+      "chg_1m_pct": -1.2,
+      "yoy_pct": -0.5,
+      "pct_52w": 22.0,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/ZC%3DF"
+    },
+    "soybeans": {
+      "symbol": "ZS=F",
+      "label": "CBOT 大豆",
+      "unit": "USc/bu",
+      "price": 1268.91,
+      "chg_1d_pct": -1.96,
+      "chg_1m_pct": 3.1,
+      "yoy_pct": 22.5,
+      "pct_52w": 78.0,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/ZS%3DF"
+    },
+    "soybean_oil": {
+      "symbol": "ZL=F",
+      "label": "CBOT 豆油",
+      "unit": "USc/lb",
+      "price": 58.7,
+      "chg_1d_pct": -0.8,
+      "chg_1m_pct": 2.1,
+      "yoy_pct": 8.4,
+      "pct_52w": 55.0,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/ZL%3DF"
+    },
+    "wheat": {
+      "symbol": "ZW=F",
+      "label": "CBOT 小麦",
+      "unit": "USc/bu",
+      "price": 548.7,
+      "chg_1d_pct": -1.58,
+      "chg_1m_pct": -2.4,
+      "yoy_pct": 7.8,
+      "pct_52w": 28.0,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/ZW%3DF"
+    },
+    "rice": {
+      "symbol": "ZR=F",
+      "label": "CBOT 糙米",
+      "unit": "USD/cwt",
+      "price": 19.22,
+      "chg_1d_pct": 0.0,
+      "chg_1m_pct": 6.4,
+      "yoy_pct": 95.9,
+      "pct_52w": 91.0,
+      "as_of": "2026-12-22",
+      "status": "fallback",
+      "source_url": "https://finance.yahoo.com/quote/ZR%3DF",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "sugar": {
+      "symbol": "SB=F",
+      "label": "ICE #11 原糖",
+      "unit": "USc/lb",
+      "price": 17.54,
+      "chg_1d_pct": 0.0,
+      "chg_1m_pct": -8.2,
+      "yoy_pct": 15.0,
+      "pct_52w": 38.0,
+      "as_of": "2026-12-22",
+      "status": "fallback",
+      "source_url": "https://finance.yahoo.com/quote/SB%3DF",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    "cocoa": {
+      "symbol": "CC=F",
+      "label": "ICE 纽约可可",
+      "unit": "USD/t",
+      "price": 5772.76,
+      "chg_1d_pct": 1.1,
+      "chg_1m_pct": -6.5,
+      "yoy_pct": -2.2,
+      "pct_52w": 36.0,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/CC%3DF"
+    },
+    "arabica": {
+      "symbol": "KC=F",
+      "label": "ICE 阿拉比卡",
+      "unit": "USc/lb",
+      "price": 283.56,
+      "chg_1d_pct": -0.97,
+      "chg_1m_pct": -7.4,
+      "yoy_pct": -18.0,
+      "pct_52w": 26.0,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/KC%3DF"
+    },
+    "cotton": {
+      "symbol": "CT=F",
+      "label": "ICE #2 棉花",
+      "unit": "USc/lb",
+      "price": 90.11,
+      "chg_1d_pct": 0.57,
+      "chg_1m_pct": 5.8,
+      "yoy_pct": 40.4,
+      "pct_52w": 89.0,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/CT%3DF"
+    },
+    "dba": {
+      "symbol": "DBA",
+      "label": "Invesco 农产品ETF",
+      "unit": "USD",
+      "price": 25.64,
+      "chg_1d_pct": -0.52,
+      "chg_1m_pct": 0.4,
+      "yoy_pct": 2.2,
+      "pct_52w": 5.4,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/DBA"
+    },
+    "moo": {
+      "symbol": "MOO",
+      "label": "VanEck 全球农业股ETF",
+      "unit": "USD",
+      "price": 77.72,
+      "chg_1d_pct": 0.69,
+      "chg_1m_pct": 1.8,
+      "yoy_pct": 12.7,
+      "pct_52w": 31.8,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/MOO"
+    },
+    "cane": {
+      "symbol": "CANE",
+      "label": "Teucrium 白糖ETF",
+      "unit": "USD",
+      "price": 10.69,
+      "chg_1d_pct": -0.19,
+      "chg_1m_pct": -4.6,
+      "yoy_pct": 11.2,
+      "pct_52w": 48.7,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/CANE"
+    },
+    "etf_corn": {
+      "symbol": "CORN",
+      "label": "Teucrium 玉米ETF",
+      "unit": "USD",
+      "price": 16.87,
+      "chg_1d_pct": -1.29,
+      "chg_1m_pct": -1.1,
+      "yoy_pct": -5.0,
+      "pct_52w": 12.4,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/CORN"
+    },
+    "soyb": {
+      "symbol": "SOYB",
+      "label": "Teucrium 大豆ETF",
+      "unit": "USD",
+      "price": 26.64,
+      "chg_1d_pct": -1.88,
+      "chg_1m_pct": 2.2,
+      "yoy_pct": 14.5,
+      "pct_52w": 76.2,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/SOYB"
+    },
+    "weat": {
+      "symbol": "WEAT",
+      "label": "Teucrium 小麦ETF",
+      "unit": "USD",
+      "price": 20.08,
+      "chg_1d_pct": -1.33,
+      "chg_1m_pct": -1.8,
+      "yoy_pct": 3.4,
+      "pct_52w": 4.1,
+      "as_of": "2026-12-23",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/WEAT"
+    },
+    "usdbrl": {
+      "symbol": "USDBRL=X",
+      "label": "美元/巴西雷亚尔",
+      "unit": "BRL",
+      "price": 5.6603,
+      "chg_1d_pct": 0.33,
+      "chg_1m_pct": 1.8,
+      "yoy_pct": 4.2,
+      "pct_52w": 62.0,
+      "as_of": "2026-12-22",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/USDBRL%3DX"
+    },
+    "usdmyr": {
+      "symbol": "USDMYR=X",
+      "label": "美元/马币林吉特",
+      "unit": "MYR",
+      "price": 4.1715,
+      "chg_1d_pct": -0.3,
+      "chg_1m_pct": 0.6,
+      "yoy_pct": 1.5,
+      "pct_52w": 50.0,
+      "as_of": "2026-12-22",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/USDMYR%3DX"
+    },
+    "usdcny": {
+      "symbol": "USDCNY=X",
+      "label": "美元/人民币",
+      "unit": "CNY",
+      "price": 6.7065,
+      "chg_1d_pct": 0.02,
+      "chg_1m_pct": 0.2,
+      "yoy_pct": 0.4,
+      "pct_52w": 55.0,
+      "as_of": "2026-12-22",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/USDCNY%3DX"
+    },
+    "dxy": {
+      "symbol": "DX-Y.NYB",
+      "label": "美元指数 DXY",
+      "unit": "pts",
+      "price": 106.15,
+      "chg_1d_pct": -0.03,
+      "chg_1m_pct": 0.5,
+      "yoy_pct": 1.2,
+      "pct_52w": 58.0,
+      "as_of": "2026-12-22",
+      "status": "live",
+      "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB"
+    }
+  },
+  "china_futures": {
+    "P0": {
+      "code": "P0",
+      "name": "棕榈油连续",
+      "exchange": "DCE 大商所",
+      "price": 9368.0,
+      "chg_pct": 0.17,
+      "unit": "CNY/吨",
+      "status": "live",
+      "source_url": "https://finance.sina.com.cn/futures/quotes/P0.shtml",
+      "date": "2026-12-22"
+    },
+    "RU0": {
+      "code": "RU0",
+      "name": "天然橡胶连续",
+      "exchange": "SHFE 上期所",
+      "price": 20145.0,
+      "chg_pct": 0.4,
+      "unit": "CNY/吨",
+      "status": "live",
+      "source_url": "https://finance.sina.com.cn/futures/quotes/RU0.shtml",
+      "date": "2026-12-22"
+    },
+    "NR0": {
+      "code": "NR0",
+      "name": "20号胶连续",
+      "exchange": "INE 能源中心",
+      "price": 17280.0,
+      "chg_pct": 0.55,
+      "unit": "CNY/吨",
+      "status": "live",
+      "source_url": "https://finance.sina.com.cn/futures/quotes/NR0.shtml",
+      "date": "2026-12-22"
+    },
+    "SR0": {
+      "code": "SR0",
+      "name": "白糖连续",
+      "exchange": "CZCE 郑商所",
+      "price": 5155.0,
+      "chg_pct": -0.46,
+      "unit": "CNY/吨",
+      "status": "live",
+      "source_url": "https://finance.sina.com.cn/futures/quotes/SR0.shtml",
+      "date": "2026-12-22"
+    },
+    "C0": {
+      "code": "C0",
+      "name": "玉米连续",
+      "exchange": "DCE 大商所",
+      "price": 2143.0,
+      "chg_pct": -0.14,
+      "unit": "CNY/吨",
+      "status": "live",
+      "source_url": "https://finance.sina.com.cn/futures/quotes/C0.shtml",
+      "date": "2026-12-22"
+    }
+  },
+  "logistics": {
+    "panama_canal": {
+      "name": "巴拿马运河（加通湖）",
+      "metric": "水位 86.30 ft · 日限 34 艘",
+      "alert": "12月27日起新巴拿马型船吃水下调至 49 ft",
+      "level": "amber",
+      "as_of": "2026-12-22",
+      "source_url": "https://pancanal.com/en/maritime-services/advisories-to-shipping/"
+    },
+    "mississippi": {
+      "name": "美国密西西比河（孟菲斯站）",
+      "metric": "实测水位 11.91 ft · 流量 514.0 kcfs",
+      "alert": "低水位后回升至均值上方（Q3驳船费曾同比+34%）",
+      "level": "green",
+      "as_of": "2026-12-22",
+      "status": "live",
+      "source_url": "https://water.noaa.gov/gauges/memt1"
+    },
+    "parana": {
+      "name": "阿根廷巴拉那河（罗萨里奥港）",
+      "metric": "水位 5.00 m（警戒疏散线 5.30 m）",
+      "alert": "上游巴西南部暴雨，INA预计2027年1月底触及5.30m疏散线",
+      "level": "red",
+      "as_of": "2026-12-20",
+      "source_url": "https://www.ina.gob.ar/alerta/"
+    },
+    "fertilizer_dap": {
+      "name": "磷酸二铵（DAP 磷肥）",
+      "metric": "779.80 USD/t（历史实际价第83百分位）",
+      "alert": "中国暂停磷肥出口 + 硫磺紧缺，挤压南美与马来施肥利润",
+      "level": "red",
+      "as_of": "2026-11 (World Bank Pink Sheet)",
+      "source_url": "https://www.worldbank.org/en/research/commodity-markets"
+    },
+    "fertilizer_urea": {
+      "name": "东欧尿素（氮肥）",
+      "metric": "414.40 USD/t（自4月857峰值回落超半数）",
+      "alert": "阶段性企稳（历史62百分位），分化显著低于磷肥",
+      "level": "green",
+      "as_of": "2026-11 (World Bank Pink Sheet)",
+      "source_url": "https://www.worldbank.org/en/research/commodity-markets"
+    }
+  },
+  "commodities": [
+    {
+      "id": "palm_oil",
+      "name": "棕榈油",
+      "en_name": "Palm Oil",
+      "tier": "core",
+      "weight": 0.1,
+      "s_clim": 95.0,
+      "s_pheno": 92.0,
+      "s_fund": 85.9,
+      "s_mkt": 50.2,
+      "delta_fund": 1,
+      "p_phys": 90.6,
+      "t_comp": 82.6,
+      "delta": 40.4,
+      "quadrant": {
+        "code": "Q1",
+        "label": "Q1 黄金左侧",
+        "action": "战略左侧建仓"
+      },
+      "live_adjustments": {
+        "clim": 0.0,
+        "fund": -0.1,
+        "mkt": -1.8
+      },
+      "lag_quarters": "4–5季度（9–16个月花序流产峰）",
+      "price_display": "BMD 4,727 MYR/t (+17% YoY) · 马来现货 4,295 | 国内 棕榈油连续 9368元(+0.2%)",
+      "cftc_display": "替代美豆油CFTC基金净仓 -4,998 手（3年37% / 52周26%分位，截至 2026-12-16）",
+      "cftc_raw": {
+        "code": "007601",
+        "label": "CBOT 豆油 (棕榈油替代代理)",
+        "date": "2026-12-16",
+        "mm_net": -4998,
+        "wow_change": -4226,
+        "oi": 681540,
+        "pct_52w": 26.4,
+        "pct_3y": 37.3,
+        "iso_weeks_count": 156
+      },
+      "yf_raw": {
+        "symbol": "ZL=F",
+        "label": "CBOT 豆油",
+        "unit": "USc/lb",
+        "price": 58.7,
+        "chg_1d_pct": -0.8,
+        "chg_1m_pct": 2.1,
+        "yoy_pct": 8.4,
+        "pct_52w": 55.0,
+        "as_of": "2026-12-23",
+        "status": "live",
+        "source_url": "https://finance.yahoo.com/quote/ZL%3DF"
+      },
+      "cn_future_raw": {
+        "code": "P0",
+        "name": "棕榈油连续",
+        "exchange": "DCE 大商所",
+        "price": 9368.0,
+        "chg_pct": 0.17,
+        "unit": "CNY/吨",
+        "status": "live",
+        "source_url": "https://finance.sina.com.cn/futures/quotes/P0.shtml",
+        "date": "2026-12-22"
+      },
+      "bull_thesis": "2026 H2印尼/马来旱情触发花序流产将在2027 Q2–Q4集中减产；印尼B50生柴硬推内需+11%，出口锐减14%–20%；USDA看全球库存降至九年低位1,368万吨，摩根大通看2027 Q4至5,500 MYR/t。",
+      "bear_debate": "MPOB 11月库存暂处370.1万吨高位（高于5年均值65%）压制即期现货；若布油有效跌破70美元或印尼暂缓B50则逻辑削弱。",
+      "hist_perf": "1965–2015 6/7次涨（中位+33%）；2015/16 +35.4%（滞后+5Q）；2023/24 +40.3%（滞后+4Q）",
+      "tools_us": "BMD毛棕榈油期货 / CBOT豆油替代（注：DBA不含棕榈油）",
+      "tools_cn": "大商所棕榈油 P2705/P2709（进口依存度~100%，传导最纯正）",
+      "scenarios": {
+        "baseline": [
+          83.0,
+          86.0,
+          88.5
+        ],
+        "bull": [
+          83.0,
+          90.0,
+          94.0
+        ],
+        "bear": [
+          83.0,
+          74.0,
+          68.0
+        ]
+      },
+      "source_url": "https://bepi.mpob.gov.my/",
+      "source_label": "MPOB / USDA Oilseeds"
+    },
+    {
+      "id": "sugar",
+      "name": "白糖",
+      "en_name": "Raw Sugar #11",
+      "tier": "core",
+      "weight": 0.1,
+      "s_clim": 88.0,
+      "s_pheno": 84.0,
+      "s_fund": 85.9,
+      "s_mkt": 56.1,
+      "delta_fund": 1,
+      "p_phys": 86.0,
+      "t_comp": 80.0,
+      "delta": 29.9,
+      "quadrant": {
+        "code": "Q1",
+        "label": "Q1 黄金左侧",
+        "action": "战略左侧建仓"
+      },
+      "live_adjustments": {
+        "clim": 0.0,
+        "fund": -0.1,
+        "mkt": 2.1
+      },
+      "lag_quarters": "2–3季度（宿根甘蔗跨榨季受损）",
+      "price_display": "ICE #11 17.54 c/lb (+15% YoY · 实际价24%分位)",
+      "cftc_display": "CFTC基金净仓 +121,140 手（3年71% / 52周71%分位，截至 2026-12-16）",
+      "cftc_raw": {
+        "code": "080732",
+        "label": "ICE #11 原糖",
+        "date": "2026-12-16",
+        "mm_net": 121140,
+        "wow_change": -14844,
+        "oi": 1356654,
+        "pct_52w": 71.4,
+        "pct_3y": 71.4,
+        "iso_weeks_count": 156
+      },
+      "yf_raw": {
+        "symbol": "SB=F",
+        "label": "ICE #11 原糖",
+        "unit": "USc/lb",
+        "price": 17.54,
+        "chg_1d_pct": 0.0,
+        "chg_1m_pct": -8.2,
+        "yoy_pct": 15.0,
+        "pct_52w": 38.0,
+        "as_of": "2026-12-22",
+        "status": "fallback",
+        "source_url": "https://finance.yahoo.com/quote/SB%3DF",
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      "cn_future_raw": {
+        "code": "SR0",
+        "name": "白糖连续",
+        "exchange": "CZCE 郑商所",
+        "price": 5155.0,
+        "chg_pct": -0.46,
+        "unit": "CNY/吨",
+        "status": "live",
+        "source_url": "https://finance.sina.com.cn/futures/quotes/SR0.shtml",
+        "date": "2026-12-22"
+      },
+      "bull_thesis": "USDA看全球产量降5%至1.781亿吨、库存大降12%；摩根大通看缺口-730万吨；印度暂停乙醇分流并罕见放开至2027.7.31无限制免税进口原糖（缺口130–180万吨）；巴西E32乙醇平价锁死下限。",
+      "bear_debate": "ISO/Hedgepoint仅看-20至-70万吨温和缺口，理由为泰国产量上修及20大买家缩减采购；中国国产糖增至1,340万吨，郑糖与外盘高度割裂，严禁用郑糖替代外盘做多！",
+      "hist_perf": "1965–2015 4/7次涨（中位+19.2%）；2015/16 +66.7%（滞后+3Q）；2023/24受巴西丰产提前见顶",
+      "tools_us": "ICE #11 原糖期货 / 美股 CANE ETF（分散持有May/Jul/Mar合约，费率2.80%发K-1）",
+      "tools_cn": "避坑警示：郑商所白糖 SR 与国际原糖严重背离，禁盲目重仓抄底郑糖",
+      "scenarios": {
+        "baseline": [
+          79.6,
+          83.5,
+          76.0
+        ],
+        "bull": [
+          79.6,
+          88.0,
+          91.0
+        ],
+        "bear": [
+          79.6,
+          66.0,
+          56.0
+        ]
+      },
+      "source_url": "https://apps.fas.usda.gov/psdonline/circulars/sugar.pdf",
+      "source_label": "USDA Sugar / UNICA / CFTC"
+    },
+    {
+      "id": "cocoa",
+      "name": "可可",
+      "en_name": "Cocoa",
+      "tier": "core",
+      "weight": 0.1,
+      "s_clim": 84.0,
+      "s_pheno": 86.0,
+      "s_fund": 68.0,
+      "s_mkt": 34.3,
+      "delta_fund": 1,
+      "p_phys": 78.6,
+      "t_comp": 69.8,
+      "delta": 44.3,
+      "quadrant": {
+        "code": "Q1",
+        "label": "Q1 黄金左侧",
+        "action": "战略左侧建仓"
+      },
+      "live_adjustments": {
+        "clim": 0.0,
+        "fund": 0.0,
+        "mkt": -3.7
+      },
+      "lag_quarters": "2–5季度（西非哈马丹干热风+厄瓜多尔洪涝）",
+      "price_display": "ICE 纽约可可 5772.76 USD/t（1日 +1.1% · 1年 -2.2% · 52周36%分位）",
+      "cftc_display": "CFTC基金净仓 -19,335 手（3年8% / 52周31%分位，截至 2026-12-16）",
+      "cftc_raw": {
+        "code": "073732",
+        "label": "ICE 纽约可可",
+        "date": "2026-12-16",
+        "mm_net": -19335,
+        "wow_change": -3107,
+        "oi": 204241,
+        "pct_52w": 31.3,
+        "pct_3y": 8.1,
+        "iso_weeks_count": 156
+      },
+      "yf_raw": {
+        "symbol": "CC=F",
+        "label": "ICE 纽约可可",
+        "unit": "USD/t",
+        "price": 5772.76,
+        "chg_1d_pct": 1.1,
+        "chg_1m_pct": -6.5,
+        "yoy_pct": -2.2,
+        "pct_52w": 36.0,
+        "as_of": "2026-12-23",
+        "status": "live",
+        "source_url": "https://finance.yahoo.com/quote/CC%3DF"
+      },
+      "cn_future_raw": null,
+      "bull_thesis": "极致不对称轧空结构：科特迪瓦受高温+哈马丹干热风袭击，港口到港量同比骤降-47%并暂停出口销售；厄瓜多尔洪涝爆发真菌病减产7–10%；StoneX看全球由+55万t过剩翻转为-6.4万t缺口，Q3亚洲研磨量+29%。",
+      "bear_debate": "2025/26历史高过剩将期初库研比拉回37.0%，叠加2027年初GSCI/BCOM指数削减可可权重，短期难重演2024年12,931美元极端逼仓，以波段空头回补为主。",
+      "hist_perf": "2015/16 +13.0%（高库研比封顶）；2023/24 +217.6%（低库存叠加病害滞后+5Q）",
+      "tools_us": "ICE 纽约/伦敦可可期货（或美股账户小仓位配置DBA含~5%敞口）",
+      "tools_cn": "国内无直接上市期货，仅限国际商品账户操作",
+      "scenarios": {
+        "baseline": [
+          70.5,
+          78.5,
+          71.0
+        ],
+        "bull": [
+          70.5,
+          84.0,
+          82.0
+        ],
+        "bear": [
+          70.5,
+          58.0,
+          50.0
+        ]
+      },
+      "source_url": "https://www.icco.org/",
+      "source_label": "ICCO / CFTC / Ivory Coast Arrivals"
+    },
+    {
+      "id": "robusta",
+      "name": "罗布斯塔咖啡",
+      "en_name": "Robusta Coffee",
+      "tier": "core",
+      "weight": 0.1,
+      "s_clim": 86.0,
+      "s_pheno": 82.0,
+      "s_fund": 66.0,
+      "s_mkt": 35.2,
+      "delta_fund": 1,
+      "p_phys": 77.2,
+      "t_comp": 68.8,
+      "delta": 42.0,
+      "quadrant": {
+        "code": "Q1",
+        "label": "Q1 黄金左侧",
+        "action": "战略左侧建仓"
+      },
+      "live_adjustments": {
+        "clim": 0.0,
+        "fund": 0.0,
+        "mkt": -4.8
+      },
+      "lag_quarters": "精确5季度（越南中部高地旱情滞后）",
+      "price_display": "世行11月 3.32 USD/kg (-30% YoY · 48%分位)",
+      "cftc_display": "CFTC基金净仓 +507 手（3年0% / 52周0%分位，截至 2026-12-16）",
+      "cftc_raw": {
+        "code": "083731",
+        "label": "ICE 阿拉比卡咖啡",
+        "date": "2026-12-16",
+        "mm_net": 507,
+        "wow_change": -1194,
+        "oi": 171621,
+        "pct_52w": 0.0,
+        "pct_3y": 0.0,
+        "iso_weeks_count": 156
+      },
+      "yf_raw": null,
+      "cn_future_raw": null,
+      "bull_thesis": "USDA总增产全由阿拉比卡贡献，全球罗布斯塔实际逆势减产-1.2%至8,380万袋，全球咖啡库消比仍紧绷在14.2%；越南农业部预警中部高地（占全球40%+）冬春干旱，前两轮均在海洋峰值后第5季大涨。",
+      "bear_debate": "2026/27巴西阿拉比卡创纪录7,250万袋（+15%）压制整个咖啡板块情绪，短期反弹需等待2027 Q1越南花期旱情坐实。",
+      "hist_perf": "2015/16 +43.0%（滞后+5Q）；2023/24 +107.4%（滞后+5Q）",
+      "tools_us": "ICE 伦敦罗布斯塔期货 / 跨品种「多罗布斯塔 / 空阿拉比卡」",
+      "tools_cn": "国内无直接上市期货，可跟踪伦敦罗豆与美盘价差",
+      "scenarios": {
+        "baseline": [
+          69.8,
+          76.0,
+          79.0
+        ],
+        "bull": [
+          69.8,
+          82.0,
+          87.0
+        ],
+        "bear": [
+          69.8,
+          60.0,
+          54.0
+        ]
+      },
+      "source_url": "https://apps.fas.usda.gov/psdonline/circulars/coffee.pdf",
+      "source_label": "USDA Coffee / World Bank Pink Sheet"
+    },
+    {
+      "id": "rubber",
+      "name": "天然橡胶",
+      "en_name": "Natural Rubber",
+      "tier": "core",
+      "weight": 0.1,
+      "s_clim": 92.0,
+      "s_pheno": 90.0,
+      "s_fund": 81.9,
+      "s_mkt": 74.0,
+      "delta_fund": 1,
+      "p_phys": 87.6,
+      "t_comp": 84.9,
+      "delta": 13.6,
+      "quadrant": {
+        "code": "Q2",
+        "label": "Q2 景气共振",
+        "action": "底仓持有·防过热追高"
+      },
+      "live_adjustments": {
+        "clim": 0.0,
+        "fund": -0.1,
+        "mkt": 0.0
+      },
+      "lag_quarters": "4–5季度（旱情+Q1落叶停割期+落叶病）",
+      "price_display": "SGX TSR20 255.7 c/kg (+45% YoY · 68%分位) | 国内 天然橡胶连续 20145元(+0.4%)",
+      "cftc_display": "盘面已显性上涨，预期差收窄至+13.6°C",
+      "cftc_raw": null,
+      "yf_raw": {
+        "symbol": "BZ=F",
+        "label": "布伦特原油",
+        "unit": "USD/bbl",
+        "price": 91.38,
+        "chg_1d_pct": 3.15,
+        "chg_1m_pct": 4.2,
+        "yoy_pct": 47.2,
+        "pct_52w": 68.0,
+        "as_of": "2026-12-23",
+        "status": "live",
+        "source_url": "https://finance.yahoo.com/quote/BZ%3DF"
+      },
+      "cn_future_raw": {
+        "code": "RU0",
+        "name": "天然橡胶连续",
+        "exchange": "SHFE 上期所",
+        "price": 20145.0,
+        "chg_pct": 0.4,
+        "unit": "CNY/吨",
+        "status": "live",
+        "source_url": "https://finance.sina.com.cn/futures/quotes/RU0.shtml",
+        "date": "2026-12-22"
+      },
+      "bull_thesis": "环太平洋产国占全球94%供应；ANRPC累计下调2026全球产量29.5万吨形成31.7万吨年度缺口；2027 Q1进入泰越印停割期，叠加91.8美元布油抬高合成胶成本底线。",
+      "bear_debate": "价格同比已涨45%至68%历史分位，年末轮胎厂需求偏弱，策略宜回调低吸而非高位追多；严防A股海南橡胶等权益股“期货涨、股票跌”陷阱。",
+      "hist_perf": "滞后弹性之王：2015/16 TSR20 +84.3% / RSS3 +101.6%（+5Q）；2023/24 +47.8% / +61.6%（+4Q）",
+      "tools_us": "SGX SICOM TSR20 期货（注：美股DBA不含天然橡胶）",
+      "tools_cn": "上期所沪胶 RU2705 / 能源中心20号胶 NR（进口依存度>80%，直连国际周期）",
+      "scenarios": {
+        "baseline": [
+          84.9,
+          87.5,
+          81.0
+        ],
+        "bull": [
+          84.9,
+          90.0,
+          92.0
+        ],
+        "bear": [
+          84.9,
+          72.0,
+          64.0
+        ]
+      },
+      "source_url": "https://www.anrpc.org/",
+      "source_label": "ANRPC / SGX / SHFE"
+    },
+    {
+      "id": "rice",
+      "name": "大米",
+      "en_name": "Rice",
+      "tier": "core",
+      "weight": 0.1,
+      "s_clim": 90.0,
+      "s_pheno": 88.0,
+      "s_fund": 80.0,
+      "s_mkt": 79.7,
+      "delta_fund": 1,
+      "p_phys": 85.6,
+      "t_comp": 84.4,
+      "delta": 5.9,
+      "quadrant": {
+        "code": "Q2",
+        "label": "Q2 景气共振",
+        "action": "底仓持有·防过热追高"
+      },
+      "live_adjustments": {
+        "clim": 0.0,
+        "fund": 0.0,
+        "mkt": 1.7
+      },
+      "lag_quarters": "1–2季度（传导最快，对印度出口政策高度敏感）",
+      "price_display": "泰5% 512 USD/t (+39%) · CBOT糙米 19.22 (+96%)",
+      "cftc_display": "CFTC基金净仓 +3,899 手（3年92% / 52周98%分位，截至 2026-12-16）",
+      "cftc_raw": {
+        "code": "039601",
+        "label": "CBOT 糙米",
+        "date": "2026-12-16",
+        "mm_net": 3899,
+        "wow_change": -124,
+        "oi": 15993,
+        "pct_52w": 97.6,
+        "pct_3y": 91.8,
+        "iso_weeks_count": 156
+      },
+      "yf_raw": {
+        "symbol": "ZR=F",
+        "label": "CBOT 糙米",
+        "unit": "USD/cwt",
+        "price": 19.22,
+        "chg_1d_pct": 0.0,
+        "chg_1m_pct": 6.4,
+        "yoy_pct": 95.9,
+        "pct_52w": 91.0,
+        "as_of": "2026-12-22",
+        "status": "fallback",
+        "source_url": "https://finance.yahoo.com/quote/ZR%3DF",
+        "error": "HTTP Error 429: Too Many Requests"
+      },
+      "cn_future_raw": null,
+      "bull_thesis": "印度遭遇2015年来最弱季风，冬稻播面大降-17.56%，食品通胀飙至9.04%；USDA 12月单月大砍全球期末库存290万吨至1.969亿吨，美稻产量创1993/94来新低；存在印度重启出口禁令尾部风险。",
+      "bear_debate": "盘面已极度计价，一旦2027 H2拉尼娜确认改善南亚季风，高位政策溢价极易快速回吐（2024Q1大米衰竭预警后一年暴跌-29.4%）。",
+      "hist_perf": "2015/16 +14.9%（滞后+2Q）；2023/24 +24.4%（滞后+1Q，随后-29.4%回撤）",
+      "tools_us": "CBOT 糙米期货（流动性偏薄，注意止盈纪律）",
+      "tools_cn": "国内主粮政策托底稳价，不宜作为国内期货进攻主线",
+      "scenarios": {
+        "baseline": [
+          84.1,
+          86.5,
+          72.0
+        ],
+        "bull": [
+          84.1,
+          90.5,
+          93.0
+        ],
+        "bear": [
+          84.1,
+          68.0,
+          52.0
+        ]
+      },
+      "source_url": "https://www.ers.usda.gov/publications/?topicId=14820",
+      "source_label": "USDA Rice Outlook / FAO / CFTC"
+    },
+    {
+      "id": "arabica",
+      "name": "阿拉比卡咖啡",
+      "en_name": "Arabica Coffee",
+      "tier": "core",
+      "weight": 0.1,
+      "s_clim": 56.0,
+      "s_pheno": 58.0,
+      "s_fund": 52.0,
+      "s_mkt": 30.9,
+      "delta_fund": 0,
+      "p_phys": 55.1,
+      "t_comp": 50.3,
+      "delta": 24.2,
+      "quadrant": {
+        "code": "Q1B",
+        "label": "Q1b 跨季潜伏",
+        "action": "逢低潜伏·等H2接力"
+      },
+      "live_adjustments": {
+        "clim": 0.0,
+        "fund": 0.0,
+        "mkt": -5.1
+      },
+      "lag_quarters": "下半年随拉尼娜与27/28巴西小年补涨",
+      "price_display": "ICE 阿拉比卡 283.56 USc/lb（1日 -1.0% · 1年 -18.0% · 52周26%分位）",
+      "cftc_display": "CFTC基金净仓 +507 手（3年0% / 52周0%分位，截至 2026-12-16）",
+      "cftc_raw": {
+        "code": "083731",
+        "label": "ICE 阿拉比卡咖啡",
+        "date": "2026-12-16",
+        "mm_net": 507,
+        "wow_change": -1194,
+        "oi": 171621,
+        "pct_52w": 0.0,
+        "pct_3y": 0.0,
+        "iso_weeks_count": 156
+      },
+      "yf_raw": {
+        "symbol": "KC=F",
+        "label": "ICE 阿拉比卡",
+        "unit": "USc/lb",
+        "price": 283.56,
+        "chg_1d_pct": -0.97,
+        "chg_1m_pct": -7.4,
+        "yoy_pct": -18.0,
+        "pct_52w": 26.0,
+        "as_of": "2026-12-23",
+        "status": "live",
+        "source_url": "https://finance.yahoo.com/quote/KC%3DF"
+      },
+      "cn_future_raw": null,
+      "bull_thesis": "期货远期曲线仍维持+2.78%现货升水（Backwardation），基金拥挤度归零至3年0%分位；2027/28进入巴西阿拉比卡大小年中的「小年」，下半年具备补涨与拉尼娜联动潜质。",
+      "bear_debate": "厄尔尼诺期间巴西主产区米纳斯吉拉斯降水偏宜，2026/27产量创纪录7,250万袋，上半年单边弱于罗布斯塔。",
+      "hist_perf": "1965–2015 仅3/7次涨（中位-2.7%）；2023/24受巴西后期旱情与罗豆替代跟涨+107.5%",
+      "tools_us": "ICE Coffee C 期货（H1宜作多罗豆/空阿豆对冲空腿，H2观察转多）",
+      "tools_cn": "国内无直接上市期货",
+      "scenarios": {
+        "baseline": [
+          51.3,
+          55.0,
+          63.0
+        ],
+        "bull": [
+          51.3,
+          60.0,
+          68.0
+        ],
+        "bear": [
+          51.3,
+          45.0,
+          42.0
+        ]
+      },
+      "source_url": "https://apps.fas.usda.gov/psdonline/circulars/coffee.pdf",
+      "source_label": "USDA Coffee / CFTC"
+    },
+    {
+      "id": "corn",
+      "name": "玉米",
+      "en_name": "Corn",
+      "tier": "core",
+      "weight": 0.1,
+      "s_clim": 46.0,
+      "s_pheno": 48.0,
+      "s_fund": 64.0,
+      "s_mkt": 24.9,
+      "delta_fund": 1,
+      "p_phys": 53.4,
+      "t_comp": 47.7,
+      "delta": 28.5,
+      "quadrant": {
+        "code": "Q1B",
+        "label": "Q1b 跨季潜伏",
+        "action": "逢低潜伏·等H2接力"
+      },
+      "live_adjustments": {
+        "clim": 0.0,
+        "fund": 0.0,
+        "mkt": -1.1
+      },
+      "lag_quarters": "2027 Q1巴西二季玉米播期 → H2拉尼娜主升接棒",
+      "price_display": "CBOT 玉米 440.95 USc/bu（1日 -1.7% · 1年 -0.5% · 52周22%分位）",
+      "cftc_display": "CFTC基金净仓 -203,136 手（3年19% / 52周0%分位，截至 2026-12-16）",
+      "cftc_raw": {
+        "code": "002602",
+        "label": "CBOT 玉米",
+        "date": "2026-12-16",
+        "mm_net": -203136,
+        "wow_change": -75895,
+        "oi": 2331259,
+        "pct_52w": 0.0,
+        "pct_3y": 19.2,
+        "iso_weeks_count": 156
+      },
+      "yf_raw": {
+        "symbol": "ZC=F",
+        "label": "CBOT 玉米",
+        "unit": "USc/bu",
+        "price": 440.95,
+        "chg_1d_pct": -1.74,
+        "chg_1m_pct": -1.2,
+        "yoy_pct": -0.5,
+        "pct_52w": 22.0,
+        "as_of": "2026-12-23",
+        "status": "live",
+        "source_url": "https://finance.yahoo.com/quote/ZC%3DF"
+      },
+      "cn_future_raw": {
+        "code": "C0",
+        "name": "玉米连续",
+        "exchange": "DCE 大商所",
+        "price": 2143.0,
+        "chg_pct": -0.14,
+        "unit": "CNY/吨",
+        "status": "live",
+        "source_url": "https://finance.sina.com.cn/futures/quotes/C0.shtml",
+        "date": "2026-12-22"
+      },
+      "bull_thesis": "USDA 12月大砍全球产量950万吨，全球库消比跌至21.5%十一年新低（摩根大通看2003/04来最大缺口）；马托格罗索2027年3–5月二季玉米灌浆降水预报仅均值84%；一旦Q1播期受阻或H2转拉尼娜，近20万手净空将触发剧烈轧空。",
+      "bear_debate": "美玉米自身期末库存18.58亿蒲式耳偏宽、出口遭下调，短期缺乏单边爆发催化剂，属「H1潜伏、H2接力」品种。",
+      "hist_perf": "厄尔尼诺期偏温和（2015/16 +7%，2023/24 -29.6%），真正大行情由次年拉尼娜引爆",
+      "tools_us": "CBOT 玉米期货 / 美股 CORN ETF（净费率1.00%）、DBA（玉米权重12.2%）",
+      "tools_cn": "大商所玉米 C2705（留待2027春夏结合东北防汛/华北旱情伺机切入）",
+      "scenarios": {
+        "baseline": [
+          47.9,
+          56.0,
+          68.0
+        ],
+        "bull": [
+          47.9,
+          60.0,
+          62.0
+        ],
+        "bear": [
+          47.9,
+          44.0,
+          48.0
+        ]
+      },
+      "source_url": "https://www.usda.gov/oce/commodity/wasde",
+      "source_label": "USDA WASDE / CONAB / CFTC"
+    },
+    {
+      "id": "soybeans",
+      "name": "大豆",
+      "en_name": "Soybeans",
+      "tier": "core",
+      "weight": 0.1,
+      "s_clim": 38.0,
+      "s_pheno": 42.0,
+      "s_fund": 56.0,
+      "s_mkt": 57.4,
+      "delta_fund": -1,
+      "p_phys": 46.0,
+      "t_comp": 48.3,
+      "delta": -11.4,
+      "quadrant": {
+        "code": "Q4",
+        "label": "Q4 均衡待转",
+        "action": "H1对冲空腿·H2待转多"
+      },
+      "live_adjustments": {
+        "clim": -0.0,
+        "fund": 0.0,
+        "mkt": 3.4
+      },
+      "lag_quarters": "H1厄尔尼诺利空单产反增（对冲空腿）→ H2拉尼娜反手做多",
+      "price_display": "CBOT 大豆 1268.91 USc/bu（1日 -2.0% · 1年 +22.5% · 52周78%分位）",
+      "cftc_display": "CFTC基金净仓 +112,920 手（3年66% / 52周40%分位，截至 2026-12-16）",
+      "cftc_raw": {
+        "code": "005602",
+        "label": "CBOT 大豆",
+        "date": "2026-12-16",
+        "mm_net": 112920,
+        "wow_change": -4441,
+        "oi": 1182453,
+        "pct_52w": 40.2,
+        "pct_3y": 66.1,
+        "iso_weeks_count": 156
+      },
+      "yf_raw": {
+        "symbol": "ZS=F",
+        "label": "CBOT 大豆",
+        "unit": "USc/bu",
+        "price": 1268.91,
+        "chg_1d_pct": -1.96,
+        "chg_1m_pct": 3.1,
+        "yoy_pct": 22.5,
+        "pct_52w": 78.0,
+        "as_of": "2026-12-23",
+        "status": "live",
+        "source_url": "https://finance.yahoo.com/quote/ZS%3DF"
+      },
+      "cn_future_raw": null,
+      "bull_thesis": "美豆自身库消比处6.5%四年低位；2027 H2若如期转入拉尼娜，阿根廷潘帕斯平原与巴西南部干旱将迅速引爆南美减产交易，接棒下半年多头。",
+      "bear_debate": "Nature实证厄尔尼诺反而使全球大豆单产高于趋势+2.1%至+5.4%；CONAB维持巴西创纪录1.816亿吨、全球库消比28.0%偏松，Q1南美巨量新豆上市承压，上半年最宜做「多棕榈油/空大豆」空头腿。",
+      "hist_perf": "厄尔尼诺峰值期往往承压（2023/24 12个月下跌-19.8%），拉尼娜期则具极强爆发力",
+      "tools_us": "CBOT 大豆期货 / 美股 SOYB ETF（H1作对冲空腿，H2转多）",
+      "tools_cn": "进口依存度83.5%，国内豆粕/豆二同步映射美盘",
+      "scenarios": {
+        "baseline": [
+          47.6,
+          44.5,
+          66.0
+        ],
+        "bull": [
+          47.6,
+          42.0,
+          45.0
+        ],
+        "bear": [
+          47.6,
+          43.0,
+          46.0
+        ]
+      },
+      "source_url": "https://www.gov.br/conab/",
+      "source_label": "USDA WASDE / CONAB / CFTC"
+    },
+    {
+      "id": "wheat",
+      "name": "小麦",
+      "en_name": "Wheat (SRW)",
+      "tier": "core",
+      "weight": 0.1,
+      "s_clim": 50.0,
+      "s_pheno": 44.0,
+      "s_fund": 36.0,
+      "s_mkt": 31.3,
+      "delta_fund": -1,
+      "p_phys": 42.9,
+      "t_comp": 40.6,
+      "delta": 11.6,
+      "quadrant": {
+        "code": "Q3",
+        "label": "Q3 双低冷区",
+        "action": "观望/跨品种空腿"
+      },
+      "live_adjustments": {
+        "clim": 0.0,
+        "fund": 0.0,
+        "mkt": -0.7
+      },
+      "lag_quarters": "产区分散+澳麦意外丰产，维持双低冷区",
+      "price_display": "CBOT 小麦 548.7 USc/bu（1日 -1.6% · 1年 +7.8% · 52周28%分位）",
+      "cftc_display": "CFTC基金净仓 -86,163 手（3年29% / 52周20%分位，截至 2026-12-16）",
+      "cftc_raw": {
+        "code": "001602",
+        "label": "CBOT SRW 小麦",
+        "date": "2026-12-16",
+        "mm_net": -86163,
+        "wow_change": -6918,
+        "oi": 638858,
+        "pct_52w": 19.6,
+        "pct_3y": 28.8,
+        "iso_weeks_count": 156
+      },
+      "yf_raw": {
+        "symbol": "ZW=F",
+        "label": "CBOT 小麦",
+        "unit": "USc/bu",
+        "price": 548.7,
+        "chg_1d_pct": -1.58,
+        "chg_1m_pct": -2.4,
+        "yoy_pct": 7.8,
+        "pct_52w": 28.0,
+        "as_of": "2026-12-23",
+        "status": "live",
+        "source_url": "https://finance.yahoo.com/quote/ZW%3DF"
+      },
+      "cn_future_raw": null,
+      "bull_thesis": "绝对价格处历史低分位，巴西小麦减产36.7%、印度冬麦播面降11.25%及中国黄淮海春季干热风构成局部底部支撑。",
+      "bear_debate": "2026最大气候意外：澳洲周边暖海提供水汽，ABARES 12月将澳冬作逆势上调+13%至6,890万吨（历史第三高），USDA上调全球期末库存至2.829亿吨（库消比34.1%高度宽松），难走独立牛市。",
+      "hist_perf": "1965–2015 中位仅+2%；2023/24 12个月大跌-24.2%",
+      "tools_us": "CBOT 小麦期货 / WEAT ETF（暂列冷区观望或对冲空腿）",
+      "tools_cn": "国家最低收购价稳盘，非期货弹性品种",
+      "scenarios": {
+        "baseline": [
+          40.7,
+          43.0,
+          49.0
+        ],
+        "bull": [
+          40.7,
+          48.0,
+          55.0
+        ],
+        "bear": [
+          40.7,
+          38.0,
+          36.0
+        ]
+      },
+      "source_url": "https://www.agriculture.gov.au/abares",
+      "source_label": "ABARES / USDA WASDE / CFTC"
+    },
+    {
+      "id": "fishmeal",
+      "name": "秘鲁鱼粉",
+      "en_name": "Peru Fishmeal",
+      "tier": "satellite",
+      "weight": 0.0,
+      "s_clim": 98.0,
+      "s_pheno": 96.0,
+      "s_fund": 95.0,
+      "s_mkt": 88.0,
+      "delta_fund": 1,
+      "p_phys": 96.2,
+      "t_comp": 94.6,
+      "delta": 8.2,
+      "quadrant": {
+        "code": "SAT_EXTREME",
+        "label": "极端兑现预警",
+        "action": "产业链替代/防均值回归"
+      },
+      "live_adjustments": {
+        "clim": 0.0,
+        "fund": 0.0,
+        "mkt": 0.0
+      },
+      "lag_quarters": "几乎零滞后（Niño 1+2 +6.4°C直接引爆）",
+      "price_display": "超级蒸汽鱼粉逼近 2,500 USD/t (~+79% YoY)",
+      "cftc_display": "无标准化期货，现货极端兑现预警",
+      "cftc_raw": null,
+      "yf_raw": null,
+      "cn_future_raw": null,
+      "bull_thesis": "破纪录+6.4°C沿岸暖水中断冷水上升流：秘鲁A季仅捕配额25%即紧急封港、B季无望开启，全球鱼粉产量骤降54%，倒逼水产饲料转向浓缩大豆蛋白与南极磷虾粉替代。",
+      "bear_debate": "已处94.6°C极端兑现区间，一旦ENFEN解除沿岸极强预警或2027 A季配额超预期回升将面临剧烈均值回归。",
+      "hist_perf": "历次东部型超级厄尔尼诺最暴烈同步受灾品种（零滞后）",
+      "tools_us": "现货贸易监测 / 水产蛋白替代产业链（大豆浓缩蛋白）",
+      "tools_cn": "港口现货价差与水产饲料龙头成本风控指标",
+      "scenarios": {
+        "baseline": [
+          94.6,
+          89.0,
+          68.0
+        ],
+        "bull": [
+          94.6,
+          95.0,
+          86.0
+        ],
+        "bear": [
+          94.6,
+          72.0,
+          50.0
+        ]
+      },
+      "source_url": "https://enfen.gob.pe/",
+      "source_label": "IMARPE / PRODUCE / ENFEN"
+    },
+    {
+      "id": "cotton",
+      "name": "棉花",
+      "en_name": "Cotton #2",
+      "tier": "satellite",
+      "weight": 0.0,
+      "s_clim": 82.0,
+      "s_pheno": 80.0,
+      "s_fund": 84.0,
+      "s_mkt": 83.3,
+      "delta_fund": 0,
+      "p_phys": 82.1,
+      "t_comp": 82.4,
+      "delta": -1.2,
+      "quadrant": {
+        "code": "SAT_CROWDED",
+        "label": "高拥挤防回撤",
+        "action": "移动止盈·禁追高"
+      },
+      "live_adjustments": {
+        "clim": 0.0,
+        "fund": 0.0,
+        "mkt": 1.3
+      },
+      "lag_quarters": "高景气但极致拥挤（防踩踏红警标本）",
+      "price_display": "ICE #2 棉花 90.11 USc/lb（1日 +0.6% · 1年 +40.4% · 52周89%分位）",
+      "cftc_display": "CFTC基金净仓 +85,814 手（3年88% / 52周88%分位，截至 2026-12-16）",
+      "cftc_raw": {
+        "code": "033661",
+        "label": "ICE #2 棉花",
+        "date": "2026-12-16",
+        "mm_net": 85814,
+        "wow_change": 15658,
+        "oi": 466444,
+        "pct_52w": 88.2,
+        "pct_3y": 88.3,
+        "iso_weeks_count": 156
+      },
+      "yf_raw": {
+        "symbol": "CT=F",
+        "label": "ICE #2 棉花",
+        "unit": "USc/lb",
+        "price": 90.11,
+        "chg_1d_pct": 0.57,
+        "chg_1m_pct": 5.8,
+        "yoy_pct": 40.4,
+        "pct_52w": 89.0,
+        "as_of": "2026-12-23",
+        "status": "live",
+        "source_url": "https://finance.yahoo.com/quote/CT%3DF"
+      },
+      "cn_future_raw": null,
+      "bull_thesis": "USDA 12月下调美棉与印棉产量，全球期末库存砍逾280万包，全球库消比降至55.1%（2010/11以来16年最低），ABARES亦看澳洲皮棉减产27%。",
+      "bear_debate": "预期差已归零（+0.1°C）！CFTC管理基金净多高达52周第92百分位居全农产品之首，高景气但极致拥挤，短期随时面临获利了结剧烈洗盘，严禁追高加杠杆。",
+      "hist_perf": "典型「高实高价」风控标本，用来对照验证AEIT拥挤度预警铁律",
+      "tools_us": "ICE #2 棉花期货（仅适合已有底仓移动止盈，严禁新开裸多）",
+      "tools_cn": "郑商所棉花 CF 跟随外盘波动，警惕拥挤洗盘",
+      "scenarios": {
+        "baseline": [
+          82.1,
+          78.0,
+          69.0
+        ],
+        "bull": [
+          82.1,
+          85.0,
+          84.0
+        ],
+        "bear": [
+          82.1,
+          64.0,
+          52.0
+        ]
+      },
+      "source_url": "https://www.usda.gov/oce/commodity/wasde",
+      "source_label": "USDA WASDE / CFTC"
+    }
+  ],
+  "risk_valves": [
+    {
+      "id": "climate_decay",
+      "title": "一、气候水文证伪阀",
+      "level": "amber",
+      "status_label": "拐点监控中",
+      "current_metric": "BoM 30日SOI -9.9 · 次表层热含量 +2.43°C · JAS拉尼娜概率 51%",
+      "threshold": "30日SOI连续4周 > -4 减半热带多头；JAS拉尼娜概率 > 65% 止盈大米白糖并切向玉米大豆",
+      "action": "次表层暖水体积环比萎缩超30%，确认海洋峰值临近，按计划准备春季减仓大米/白糖与Q2切换玉米大豆。"
+    },
+    {
+      "id": "energy_biofuel",
+      "title": "二、能源与生柴熔断阀",
+      "level": "green",
+      "status_label": "生柴溢价稳固",
+      "current_metric": "布伦特原油 $91.38/bbl（1月变动 +4.2%）· 印尼B50/巴西E32运行中",
+      "threshold": "布伦特原油有效跌破 $70/bbl 或印尼宣布推迟/回退 B50 → 无条件止损棕榈油/白糖生柴逻辑",
+      "action": "当前油价高于 $70 安全底线，继续支撑东南亚B50生柴与合成胶石化成本底线，密切盯防中东停火骤跌。"
+    },
+    {
+      "id": "crowding_exhaustion",
+      "title": "三、资金拥挤与衰竭背离阀",
+      "level": "amber",
+      "status_label": "局部高拥挤警示",
+      "current_metric": "超85%高拥挤品种：ICE #2 棉花(88%)、CBOT 糙米(98%)",
+      "threshold": "S_mkt ≥ 68°C 且 ΔS_fund < 0 或 CFTC 基金净多 > 85–90% 同时官方库存上修 → 分批清仓",
+      "action": "卫星品种棉花拥挤度逼近极值严禁追高；核心Q1左侧四杰（棕榈油/可可/白糖/罗豆）基金尚处低位，暂未触发拥挤红灯。"
+    },
+    {
+      "id": "fx_leverage",
+      "title": "四、产国汇率与保证金杠杆阀",
+      "level": "green",
+      "status_label": "产国汇率平稳",
+      "current_metric": "USD/BRL 5.66 (+1.8%/1M) · USD/MYR 4.17 (+0.6%/1M)",
+      "threshold": "雷亚尔/林吉特单月急贬 > 6% 触发农户抛售压制美元期价；期货实际杠杆硬顶 ≤ 2.0x",
+      "action": "强厄尔尼诺期间交易所易提保，单品种期货杠杆务必锁死 ≤2倍，优先用看涨期权价差（Call Spread）替代裸多。"
+    }
+  ],
+  "intelligence": [
+    {
+      "title": "NOAA CPC 官方诊断：El Niño Advisory（2027 Q1 维持强至极强 >81%，H2 转拉尼娜 ~51%）",
+      "zh_tag": "官方气象定调 · NOAA CPC",
+      "summary": "A strong-to-very strong El Niño is likely through January-March 2027 (remaining greater than an 81% chance), before weakening through the Northern Hemisphere spring.",
+      "source": "NOAA CPC",
+      "published": "2026-12-10",
+      "category": "climate",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+      "live": true,
+      "pinned": true
+    },
+    {
+      "title": "澳大利亚气象局 BoM 气候驱动因子：周度相对 Niño 3.4 +2.90°C，IOD +0.26°C（中性回落 (10月峰 +0.88°C)）",
+      "zh_tag": "官方气象定调 · 澳大利亚 BoM",
+      "summary": "30日 SOI 报 -9.9，正 IOD 临近收尾回归中性，但 2026 H2 东南亚干旱生理账单将在 2027 滞后释放。",
+      "source": "Australian BoM",
+      "published": "2026-12-22",
+      "category": "climate",
+      "url": "https://www.bom.gov.au/climate/enso/",
+      "live": true,
+      "pinned": true
+    },
+    {
+      "title": "Can A Strong El Nino Be Followed By La Nina? What Happens To Global Weather Next",
+      "zh_tag": "ENSO/太平洋环流",
+      "summary": "El Nino is dominating the climate conversations across the world. From increased temperature to storms and heavy rainfall, the natural phenomenon has caused bizarre weather anomali",
+      "source": "NDTV",
+      "published": "2026-10-30",
+      "category": "climate",
+      "url": "https://www.ndtv.com/world-news/can-a-strong-el-nino-be-followed-by-la-nina-what-happens-to-global-weather-next-12259166",
+      "live": true
+    },
+    {
+      "title": "El Niño still growing stronger. Here's what could happen next",
+      "zh_tag": "ENSO/太平洋环流",
+      "summary": "The surging El Niño continues to make news. The current El Niño climate pattern has reached the top of the scale for intensity, according to a report released Nov. 12 from NOAA's C",
+      "source": "USA Today",
+      "published": "2026-11-15",
+      "category": "climate",
+      "url": "https://www.usatoday.com/story/news/weather/2026/11/15/el-nino-peak-forecast/92739777007/",
+      "live": true
+    },
+    {
+      "title": "El Niño is moving ocean heat around, and the effects reach far beyond the Pacific",
+      "zh_tag": "ENSO/太平洋环流",
+      "summary": "This year's El Niño is strengthening fast and is almost certain to last through February 2027, on top of record ocean heat.",
+      "source": "Earth.com",
+      "published": "2026-12-19",
+      "category": "climate",
+      "url": "https://www.earth.com/climate/el-nino-is-moving-ocean-heat-around-and-the-effects-reach-far-beyond-the-pacific/",
+      "live": true
+    },
+    {
+      "title": "We may soon hit peak El Niño, but forecasts say it'll last into 2027",
+      "zh_tag": "ENSO/太平洋环流",
+      "summary": "A new update from the World Meteorological Organization says the current strong El Niño will last until March, with a high probability of going until May.",
+      "source": "CBC.ca",
+      "published": "2026-12-02",
+      "category": "climate",
+      "url": "https://www.cbc.ca/news/climate/el-nino-wmo-2027-warmest-year-9.7445482",
+      "live": true
+    },
+    {
+      "title": "What You Need to Know About Food Security and Climate Change",
+      "zh_tag": "世界银行 · 宏观与商品",
+      "summary": "Learn how climate change is affecting global food security today and what can we expect in the future.",
+      "source": "World Bank Official",
+      "published": "2022-10-17",
+      "category": "institutional",
+      "url": "http://www.worldbank.org/en/news/feature/2022/10/17/what-you-need-to-know-about-food-security-and-climate-change",
+      "live": true
+    },
+    {
+      "title": "Commodity Prices Expected to Drop Across the Board in 2015, Led by Energy Price declines",
+      "zh_tag": "世界银行 · 宏观与商品",
+      "summary": "Commodity Prices Expected to Drop Across the Board in 2015, Led by Energy Price declines",
+      "source": "World Bank Official",
+      "published": "2015-10-20",
+      "category": "institutional",
+      "url": "http://www.worldbank.org/en/news/press-release/2015/10/20/commodity-prices-expected-to-drop-across-the-board-in-2015-led-by-energy-price-declines",
+      "live": true
+    },
+    {
+      "title": "Severe Droughts Drive Food Prices Higher, Threatening the Poor",
+      "zh_tag": "世界银行 · 宏观与商品",
+      "summary": "World Bank says global food prices soared by 10 percent in July from a month ago from droughts and high temperatures in the U.S. and Eastern Europe",
+      "source": "World Bank Official",
+      "published": "2012-08-30",
+      "category": "institutional",
+      "url": "http://www.worldbank.org/en/news/press-release/2012/08/30/severe-droughts-drive-food-prices-higher-threatening-poor",
+      "live": true
+    },
+    {
+      "title": "New Malawi Economic Monitor Calls for Commitment to Economic Reforms to Sustain the Emerging Recovery",
+      "zh_tag": "世界银行 · 宏观与商品",
+      "summary": "Malawi’s medium-term growth outlook is improving because of bold reforms undertaken by Government in 2023 to stabilize the economy, although other numerous downside risks related t",
+      "source": "World Bank Official",
+      "published": "2024-02-27",
+      "category": "institutional",
+      "url": "http://www.worldbank.org/en/news/press-release/2024/02/27/new-malawi-afe-economic-monitor-calls-for-commitment-to-economic-reforms-to-sustain-the-emerging-recovery",
+      "live": true
+    }
+  ],
+  "source_registry": [
+    {
+      "layer": "气候遥感",
+      "name": "NOAA CPC ENSO 月度诊断与概率",
+      "freq": "每月第二个周四（下期 2027-01-14）",
+      "trigger": "JFM强概率<70% 或 JAS拉尼娜>60%",
+      "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
+      "auto": true
+    },
+    {
+      "layer": "气候遥感",
+      "name": "NOAA 周度 Niño 3.4/1+2 & 月度 RONI",
+      "freq": "周度每周一 / RONI 每月5日前",
+      "trigger": "周度N34连跌4周且RONI降超0.4°C",
+      "url": "https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt",
+      "auto": true
+    },
+    {
+      "layer": "气候遥感",
+      "name": "澳大利亚气象局 BoM（IOD / SOI）",
+      "freq": "每两周一次（周二）",
+      "trigger": "30日SOI连四周回升至-5以上",
+      "url": "https://www.bom.gov.au/climate/enso/",
+      "auto": true
+    },
+    {
+      "layer": "气候遥感",
+      "name": "NOAA PSL MEI.v2 & 次表层热含量",
+      "freq": "每月10日前",
+      "trigger": "0-300m热含量跌破+1.0°C",
+      "url": "https://psl.noaa.gov/enso/dashboard.html",
+      "auto": true
+    },
+    {
+      "layer": "气候遥感",
+      "name": "FAO GIEWS 全球农情旱情指数（ASIS/ASI）",
+      "freq": "每旬一次（每10天）",
+      "trigger": "东南亚/印度/西非ASI受旱连2旬>25%",
+      "url": "https://asis.apps.fao.org/",
+      "auto": false
+    },
+    {
+      "layer": "气候遥感",
+      "name": "NASA-USDA SMAP 土壤墒情 & CSIC SPEI",
+      "freq": "每2–3天重访 / 月度",
+      "trigger": "加里曼丹/马托格罗索根区墒情<-1.5σ",
+      "url": "https://spei.csic.es/",
+      "auto": false
+    },
+    {
+      "layer": "供需平衡",
+      "name": "USDA WASDE 全球供需平衡表",
+      "freq": "每月9–12日（2027首期 1月12日）",
+      "trigger": "全球玉米S/U<20% 或稻米库存再砍200万t",
+      "url": "https://www.usda.gov/oce/commodity/wasde",
+      "auto": false
+    },
+    {
+      "layer": "供需平衡",
+      "name": "USDA FAS 周度出口销售 & 作物进度",
+      "freq": "每周四 / 4–11月每周一",
+      "trigger": "中国非大豆大单或美玉米装船超预期",
+      "url": "https://apps.fas.usda.gov/export-sales/",
+      "auto": false
+    },
+    {
+      "layer": "供需平衡",
+      "name": "MPOB 马来棕榈油月报 & 船运高频",
+      "freq": "每月10–14日 / 船运10·15·20·25日",
+      "trigger": "马来库存跌破300万t 或月产量同比<-8%",
+      "url": "https://bepi.mpob.gov.my/",
+      "auto": false
+    },
+    {
+      "layer": "供需平衡",
+      "name": "巴西 UNICA 甘蔗双周报 & CONAB 月报",
+      "freq": "榨季双周 / 每月一次",
+      "trigger": "制糖比<48% 或二季玉米播期超窗>40%",
+      "url": "https://www.unicadata.com.br/",
+      "auto": false
+    },
+    {
+      "layer": "供需平衡",
+      "name": "澳农局 ABARES / ANRPC / ICCO",
+      "freq": "季度（下期3月3日）/ 月度 / 季度",
+      "trigger": "科特迪瓦周度到港持续<-40%",
+      "url": "https://www.icco.org/",
+      "auto": false
+    },
+    {
+      "layer": "供需平衡",
+      "name": "秘鲁 IMARPE / ENFEN 沿岸警报",
+      "freq": "每月通报 / 捕季前",
+      "trigger": "ENFEN降级 或 2027 A季配额<150万t",
+      "url": "https://enfen.gob.pe/",
+      "auto": false
+    },
+    {
+      "layer": "物流政策",
+      "name": "巴拿马运河 ACP 加通湖实时水位",
+      "freq": "每日实时更新",
+      "trigger": "水位<83 ft 或吃水砍至<46 ft",
+      "url": "https://pancanal.com/en/maritime-services/advisories-to-shipping/",
+      "auto": false
+    },
+    {
+      "layer": "物流政策",
+      "name": "NOAA NWPS 密西西比河 & 阿根廷 INA",
+      "freq": "每日实时更新",
+      "trigger": "孟菲斯<0 ft；罗萨里奥破5.30 m疏散线",
+      "url": "https://water.noaa.gov/gauges/memt1",
+      "auto": true
+    },
+    {
+      "layer": "物流政策",
+      "name": "World Bank Pink Sheet & IFPRI 出口禁令",
+      "freq": "每月（下期 2027-01-05）",
+      "trigger": "印度重启米禁令 / DAP破$850/t",
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "auto": true
+    },
+    {
+      "layer": "金融仓位",
+      "name": "CFTC 分类持仓 Disaggregated COT（一周双更）",
+      "freq": "每周三 & 周五 15:30 ET（滞后缩至2天）",
+      "trigger": "基金分位<10%左侧买 / >90%过热退",
+      "url": "https://publicreporting.cftc.gov/",
+      "auto": true
+    },
+    {
+      "layer": "金融仓位",
+      "name": "FAO 食品价格指数 FFPI & 中国 CASDE",
+      "freq": "每月首周五 / 每月10–12日",
+      "trigger": "FFPI拐头 + 国内进口利润窗打开",
+      "url": "https://www.fao.org/worldfoodsituation/foodpricesindex/en/",
+      "auto": false
+    },
+    {
+      "layer": "实时行情",
+      "name": "国际期现货 / 美股ETF / 国内主力期货",
+      "freq": "每个交易日实时刷新",
+      "trigger": "布油破$70 / 雷亚尔月贬>6%",
+      "url": "https://finance.yahoo.com/quote/DBA",
+      "auto": true
+    }
+  ],
+  "scenarios_meta": {
+    "baseline": {
+      "name": "情景A · 基准（概率 55%）",
+      "subtitle": "冬封顶、春衰减、H2弱拉尼娜接棒",
+      "temps": [
+        65.7,
+        70.9,
+        72.6
+      ],
+      "drivers": "RONI冬峰+2.3~+2.4°C，Q2中性，Q3转弱拉尼娜(-0.5~-0.8°C)；布油75–90美元，印尼坚守B50。",
+      "h1_leaders": "天然橡胶(87.5°C)、大米(86.5°C)、棕榈油(86.0°C)、白糖(83.5°C)、可可(78.5°C)",
+      "h2_leaders": "棕榈油冲至88.5°C全年巅峰，罗布斯塔79°C；玉米(47.9→68°C)与大豆(47.6→66°C)拉尼娜接棒；大米白糖率先退烧。"
+    },
+    "bull": {
+      "name": "情景B · 多头尾部（概率 20%）",
+      "subtitle": "破+2.5°C历史极值与超长滞留",
+      "temps": [
+        65.7,
+        75.8,
+        78.5
+      ],
+      "drivers": "Q1突破+2.5°C且Q2–Q3维持>+1.0°C；中东战事推高布油>$105；印度2027季风再度失灵触发全面出口禁令。",
+      "h1_leaders": "棕榈油(90°C)、大米(90.5°C)、橡胶(90°C)、白糖(88°C)全面进入极端预警边缘。",
+      "h2_leaders": "棕榈油(94°C)、大米(93°C)、橡胶(92°C)、白糖(91°C)演变为系统性食品通胀风暴；南美大豆因持续丰雨维持45°C低温。"
+    },
+    "bear": {
+      "name": "情景C · 空头证伪（概率 25%）",
+      "subtitle": "急冷断崖 + 原油破70通缩 + 南美丰产",
+      "temps": [
+        65.7,
+        59.2,
+        52.8
+      ],
+      "drivers": "西太冷水提前顶破海面，Q1末跌回中性；中东停火令布油跌向$65–70动摇B50/E32补贴；美元走强+雷亚尔贬值。",
+      "h1_leaders": "仅深滞后的棕榈油(74°C)与橡胶(72°C)抗跌，白糖/可可/大米快速回吐气候溢价。",
+      "h2_leaders": "农业总温退烧至52.8°C温热中性，全面转入防守与现金为王。"
+    }
+  },
+  "china_ashare_traps": [
+    {
+      "year": "2016超强厄尔尼诺兑现年",
+      "commodity": "上期所天然橡胶期货",
+      "fut_ret": "+41.1%",
+      "stock": "海南橡胶 (A股)",
+      "stk_ret": "-7.94%",
+      "reason": "股市在2015–16升温初期提前透支主题涨幅，兑现期反而杀估值 + 外购原料涨价挤压贸易毛利"
+    },
+    {
+      "year": "2016超强厄尔尼诺兑现年",
+      "commodity": "国际原糖期货",
+      "fut_ret": "+22.4%",
+      "stock": "中粮糖业 (原中粮屯河)",
+      "stk_ret": "-13.56%",
+      "reason": "国内糖价滞涨叠加进口原糖成本飙升，双向挤压加工贸易毛利"
+    },
+    {
+      "year": "2016超强厄尔尼诺兑现年",
+      "commodity": "全球农业灾害主线",
+      "fut_ret": "周期上行",
+      "stock": "万向德农 (种业龙头)",
+      "stk_ret": "-27.28%",
+      "reason": "种业销售高度受制季节性与审定周期，灾情难快速转化为当期报表利润（2026年8月已提前大涨+87%透支预期）"
+    }
+  ]
+}

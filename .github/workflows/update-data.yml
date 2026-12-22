@@ -1,0 +1,57 @@
+name: Update El Nino Live Data
+
+on:
+  schedule:
+    # Twice daily: 00:30 UTC (08:30 CST) and 13:30 UTC (21:30 CST)
+    - cron: "30 0,13 * * *"
+    # Post-CFTC twice-weekly COT releases: Wed & Fri 21:15 UTC (16:15 ET)
+    - cron: "15 21 * * 3,5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "update-and-deploy"
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run live public data pipeline & AEIT engine
+        run: python3 scripts/update_data.py
+
+      - name: Commit updated data snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/dashboard.json; then
+            git add data/dashboard.json
+            git commit -m "chore(data): live NOAA/BoM/CFTC/market snapshot [skip ci]"
+            git push
+          else
+            echo "No data changes to commit."
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

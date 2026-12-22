@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>厄尔尼诺农产品投资雷达 · AEIT 温度计</title>
+  <meta name="description" content="2026–2027 全球超强厄尔尼诺农产品投资监测终端：AEIT 双轴解耦温度计、五级因果传导沙盘、全球公开气象与 CFTC 自动更新、中美双轨策略与四级熔断风控。" />
+
+  <!-- iOS Safari PWA Native Configuration -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="厄尔尼诺雷达" />
+  <meta name="theme-color" content="#090d12" id="theme-color-meta" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Frosted Glass Bar -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">厄尔尼诺农产品雷达</h1>
+          <div class="brand-sub">
+            <span class="status-dot" id="live-dot"></span>
+            <span id="header-sync-text" class="num">正在同步全球公开源…</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-quick-refresh" title="一键拉取最新云端数据" aria-label="一键拉取最新数据">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </button>
+        <button class="icon-btn primary" id="btn-open-update" aria-label="更新与校准">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span>更新</span>
+        </button>
+        <button class="icon-btn" id="btn-theme-toggle" title="切换深浅色主题" aria-label="切换主题">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Main Workspace -->
+  <main class="app-main">
+    <!-- Local Calibration Banner -->
+    <div class="override-banner" id="override-banner">
+      <span>当前已启用<strong>本机手工校准参数</strong>，温度计与风控灯已实时重算。</span>
+      <button id="btn-reset-override">还原官方</button>
+    </div>
+
+    <!-- ==================== TAB 1: 总控温 (AEIT Thermometer) ==================== -->
+    <section class="tab-panel active" id="tab-overview">
+      <!-- Hero Thermometer Card -->
+      <article class="card thermo-hero">
+        <div class="card-head" style="margin-bottom: 0;">
+          <div>
+            <h2 class="card-title">AEIT 农产品厄尔尼诺投资温度计</h2>
+            <p class="card-sub">四维正交解耦（气候 · 物候 · 基本面 · 资金拥挤度）</p>
+          </div>
+          <span class="badge badge-live" id="hero-engine-badge">LIVE</span>
+        </div>
+
+        <div class="gauge-wrap" id="thermo-gauge-container"></div>
+
+        <!-- Dual Mercury Bars -->
+        <div class="dual-axis">
+          <div class="axis-box">
+            <div class="axis-label">
+              <span>物理冲击 P</span>
+              <span class="num">80%</span>
+            </div>
+            <div class="axis-val num" id="val-phys-temp">--°C</div>
+            <div class="mercury-track">
+              <div class="mercury-fill" id="bar-phys-temp" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="axis-box">
+            <div class="axis-label">
+              <span>市场定价 S_mkt</span>
+              <span class="num">20%</span>
+            </div>
+            <div class="axis-val num" id="val-mkt-temp">--°C</div>
+            <div class="mercury-track">
+              <div class="mercury-fill" id="bar-mkt-temp" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left-Side Alpha Gap Callout -->
+        <div class="alpha-callout" id="alpha-callout">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:var(--alpha);">左侧预期差 Δ = P − S_mkt</div>
+            <div class="alpha-desc" id="alpha-verdict">加载中…</div>
+          </div>
+          <div class="alpha-delta num" id="val-alpha-gap">--</div>
+        </div>
+
+        <!-- 4 Weight Presets -->
+        <div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-bottom:6px;display:flex;justify-content:space-between;">
+            <span>权重敏感性压测方案切换</span>
+            <span id="preset-backtest-note" class="num" style="color:var(--alpha);font-weight:700;"></span>
+          </div>
+          <div class="seg-row" id="weight-presets-row"></div>
+        </div>
+      </article>
+
+      <!-- 4 Live Climate/Energy KPI Tiles -->
+      <div class="kpi-grid" id="hero-kpi-grid"></div>
+
+      <!-- Interactive Four-Quadrant Scatter Plot -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">12 品种预期差四象限雷达</h2>
+            <p class="card-sub">点击任意品种圆点查看实时四维拆解与直达档案</p>
+          </div>
+          <span class="badge badge-q1">左上 = 黄金左侧</span>
+        </div>
+        <div class="chart-box" id="quadrant-chart"></div>
+        <div class="scatter-tooltip" id="scatter-tooltip">
+          <span>点击上方象限图中的任意品种点位查看详情</span>
+        </div>
+      </article>
+
+      <!-- Backtest Empirical Proof -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">双周期历史回测实证（2015/16 &amp; 2023/24）</h2>
+            <p class="card-sub" id="backtest-sample-desc"></p>
+          </div>
+        </div>
+        <div class="proof-grid" id="backtest-proof-grid"></div>
+        <p class="card-sub" style="margin-top:10px;line-height:1.5;">
+          <strong>严谨边界披露：</strong>回测基于近两轮强周期 10 大品种 190 季度截面，属样本内结构验证；2026 年 12 月实盘起已全面接入真实 CFTC ISO 自然周分位数，实盘仍须严格绑定第 5 页四级风控熔断阀。
+        </p>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: 连锁链 (Causal Chain & 2027 Scenarios) ==================== -->
+    <section class="tab-panel" id="tab-chain">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">五级因果传导沙盘（点选因子拆解连锁反应）</h2>
+            <p class="card-sub">从赤道海温/能源/航运到作物生理滞后与盘面定价错配的完整链路</p>
+          </div>
+        </div>
+        <div class="trigger-grid" id="chain-triggers"></div>
+        <div class="chain-steps" id="chain-steps"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">为什么「海洋见顶 = 价格底部」？</h2>
+            <p class="card-sub">多年生作物五阶生物滞后链（以油棕 MPOB 实证为例）</p>
+          </div>
+        </div>
+        <div class="lag-list" id="bio-lag-list"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">海洋充放电拐点：表层巅峰 vs 次表层缩水</h2>
+            <p class="card-sub">NOAA 实时周度 Niño 3.4（表层）与 0–300m 次表层热含量走势</p>
+          </div>
+        </div>
+        <div class="chart-box" id="ocean-chart"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">2027 三情景推演与「厄尔尼诺→拉尼娜」轮动</h2>
+            <p class="card-sub">一键切换情景，推演 10 大核心品种从 H1 到 H2 的温度迁移</p>
+          </div>
+        </div>
+        <div class="seg-row" id="scenario-selector"></div>
+        <div id="scenario-detail"></div>
+        <div id="scenario-migration-list"></div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 3: 品种库 (12 Commodities Radar) ==================== -->
+    <section class="tab-panel" id="tab-commodities">
+      <div class="card" style="padding:12px;">
+        <div class="seg-row" id="comm-filter-row" style="margin-bottom:8px;"></div>
+        <div class="filter-bar" style="margin-bottom:0;">
+          <span style="font-size:12px;color:var(--text-secondary);" id="comm-count-label">共 12 个品种</span>
+          <div class="seg-row" id="comm-sort-row"></div>
+        </div>
+      </div>
+      <div id="commodity-list"></div>
+    </section>
+
+    <!-- ==================== TAB 4: 情报源 (Live Data & Objective News) ==================== -->
+    <section class="tab-panel" id="tab-intel">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">全球海气与水文实时体检表</h2>
+            <p class="card-sub">点击每项指标右上角链接可直达 NOAA / BoM / 官方原表查证</p>
+          </div>
+        </div>
+        <div class="data-list" id="climate-audit-list"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">三大航运咽喉与全球农资化肥监控</h2>
+            <p class="card-sub">巴拿马运河 · 密西西比河 · 巴拉那河 · 磷肥/尿素分化</p>
+          </div>
+        </div>
+        <div class="data-list" id="logistics-list"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">全球期现货 · 美股 ETF · 国内高映射期货</h2>
+            <p class="card-sub">实时行情与 52 周分位对照</p>
+          </div>
+        </div>
+        <div class="seg-row" id="market-cat-row" style="margin-bottom:10px;"></div>
+        <div class="quote-grid" id="market-quote-grid"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">全球权威气象诊断与客观分析报道</h2>
+            <p class="card-sub">实时抓取 NOAA / BoM / 世界银行 / 国际农业气象报道，点击查证原文</p>
+          </div>
+        </div>
+        <div class="seg-row" id="news-filter-row" style="margin-bottom:6px;"></div>
+        <div id="news-feed-list"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">四层 18 大免费国际公开信源查证库</h2>
+            <p class="card-sub">零黑箱溯源 · 含每月 10–15 日数据超级周与 CFTC 双更 ISO 周去重规范</p>
+          </div>
+        </div>
+        <div class="data-list" id="source-registry-list"></div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 5: 策略控 (Strategy, Traps, Risk & Calc) ==================== -->
+    <section class="tab-panel" id="tab-strategy">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">四级动态风控熔断红绿灯（实时监测）</h2>
+            <p class="card-sub">严格锚定实盘硬性证伪阈值，触发红灯无条件执行止损/切换</p>
+          </div>
+        </div>
+        <div id="risk-valves-list"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">2027 跨季中美双轨投资配置建议</h2>
+            <p class="card-sub">按 H1 热带左侧兑现 → H2 拉尼娜接力切换账户执行方案</p>
+          </div>
+        </div>
+        <div class="seg-row" id="phase-toggle-row" style="margin-bottom:10px;"></div>
+        <div id="strategy-cards"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">中国本土避坑红线：郑糖割裂 &amp; A股「期货涨、股票跌」</h2>
+            <p class="card-sub">历史实证铁律：赚滞后减产主升浪须用期货/商品工具，切忌拿农业股长期替代期货</p>
+          </div>
+        </div>
+        <table class="trap-table" id="ashare-trap-table"></table>
+        <div class="strat-box" style="margin-top:10px;margin-bottom:0;">
+          <div class="strat-title">2027 中国本土农业气象预警映射</div>
+          <div class="strat-body">
+            • <strong>冬春防冻与干热风：</strong>暖冬旺长冬小麦/油菜遇寒潮易冻害；黄淮海春季防春夏连旱与灌浆干热风，长江中下游防农田渍害与赤霉病。<br />
+            • <strong>2027 夏季防流域洪涝：</strong>水利部研判长江、太湖与松花江存在流域性洪水风险，叠加高温热浪威胁南方水稻抽穗与北方玉米授粉。<br />
+            • <strong>国内期货高映射首选：</strong>棕榈油（进口依存~100%，大商所 P）与天然橡胶（进口依存&gt;80%，上期所 RU/NR）；郑糖因国产糖扩产至 1,340 万吨与外盘严重割裂。
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">轻量级本机仓位与 2 倍杠杆安全测算器</h2>
+            <p class="card-sub">所有输入仅保存在当前手机浏览器，绝不上传云端</p>
+          </div>
+        </div>
+        <div class="calc-grid">
+          <div>
+            <label class="field-lbl" for="calc-capital">拟配置资金总额</label>
+            <input class="field-input num" id="calc-capital" type="number" min="1000" step="1000" value="100000" />
+          </div>
+          <div>
+            <label class="field-lbl" for="calc-currency">账户币种</label>
+            <select class="field-select" id="calc-currency">
+              <option value="CNY">人民币 (CNY)</option>
+              <option value="USD">美元 (USD)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl" for="calc-profile">风险偏好模板</label>
+            <select class="field-select" id="calc-profile">
+              <option value="balanced">均衡跨季轮动（推荐）</option>
+              <option value="conservative">稳健对冲为主</option>
+              <option value="aggressive">积极左侧进攻</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl" for="calc-leverage">期货实际杠杆（上限 2.0x）</label>
+            <input class="field-input num" id="calc-leverage" type="number" min="1" max="5" step="0.2" value="1.5" />
+          </div>
+        </div>
+        <div id="calc-leverage-warning" style="display:none;padding:9px 11px;border-radius:10px;background:var(--extreme-soft);color:var(--extreme);font-size:12px;font-weight:700;margin-bottom:10px;"></div>
+        <div id="calc-output"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">重要风险提示与客观研究声明</h2>
+          </div>
+        </div>
+        <div class="disclaimer-box">
+          1. <strong>非投资建议声明：</strong>本看板基于 NOAA、BoM、USDA、FAO、World Bank、CFTC 等公开权威数据及量化框架构建，仅供投研追踪与辅助决策参考，不构成任何具体买卖指令或收益承诺。<br />
+          2. <strong>气象与外生黑天鹅风险：</strong>赤道太平洋海气相变受随机大气波动影响，若西太冷水提前爆发（情景 C）或中东全面停火令布油跌破 $70/bbl，大宗农产品气候溢价可能快速回吐。<br />
+          3. <strong>展期损耗、保证金与税务提示：</strong>商品期货在升水（Contango）结构下长期滚仓存在展期损耗；美股商品池 ETF（如 CANE/CORN/DBA）普遍涉及较高管理费与美国 K-1 合伙企业税务申报；极强厄尔尼诺期间交易所易临时提高保证金，切忌高杠杆裸多。<br />
+          4. <strong>数据口径透明度：</strong>气象周报、CFTC 双更持仓（ISO 自然周去重）与金融行情由 GitHub Actions 自动实时抓取；MPOB/ICCO/ANRPC/巴拿马运河等非结构化月报字段在下次官报前锚定最新官方定稿并标明时点，您可随时点击原文链接查证或在「更新」面板即时校准。
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Bottom iOS Native Tab Bar -->
+  <nav class="tabbar" aria-label="主导航">
+    <div class="tabbar-inner">
+      <button class="tab-btn active" data-tab="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+        <span>总控温</span>
+      </button>
+      <button class="tab-btn" data-tab="chain">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="12" r="3"/><circle cx="6" cy="18" r="3"/><line x1="8.7" y1="7.3" x2="15.3" y2="10.7"/><line x1="15.3" y1="13.3" x2="8.7" y2="16.7"/></svg>
+        <span>连锁链</span>
+      </button>
+      <button class="tab-btn" data-tab="commodities">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>品种库</span>
+      </button>
+      <button class="tab-btn" data-tab="intel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>情报源</span>
+      </button>
+      <button class="tab-btn" data-tab="strategy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>策略控</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Bottom Sheet Modal: Update, Cloud Trigger & Mobile Calibration -->
+  <div class="modal-backdrop" id="update-modal" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="card-head">
+        <div>
+          <h3 class="card-title">实时更新引擎与手工校准</h3>
+          <p class="card-sub" id="modal-sync-meta">云端公开源全自动抓取 + 手机端一键触发</p>
+        </div>
+        <button class="icon-btn" id="btn-close-modal" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="seg-row" id="modal-tab-row" style="margin-bottom:12px;">
+        <button class="seg-btn active" data-mtab="sync">一键云端刷新</button>
+        <button class="seg-btn" data-mtab="calibrate">手工参数校准</button>
+        <button class="seg-btn" data-mtab="ios">添加到iPhone桌面</button>
+      </div>
+
+      <!-- Modal Pane 1: Live Sync & GitHub Actions Dispatch -->
+      <div id="mpane-sync">
+        <div class="strat-box">
+          <div class="strat-title">方式一：立即跳过缓存拉取云端最新数据</div>
+          <div class="strat-body">GitHub Actions 每日定时及周三/五 CFTC 双更发布后自动全量采集 13 大国际公开引擎。</div>
+          <button class="btn-full" id="btn-modal-pull">立即同步最新快照</button>
+        </div>
+
+        <div class="strat-box">
+          <div class="strat-title">方式二：手机端一键远程触发 GitHub Actions 立刻重抓</div>
+          <div class="strat-body" style="margin-bottom:8px;">
+            选填一次仅存本机浏览器的 GitHub Fine-Grained Token（仅需 <code>ppqaf/elnino-agri-radar</code> 的 <code>Actions: Read &amp; Write</code> 权限），即可在手机上直接唤醒云端 Python 实时重爬全部 NOAA/BoM/CFTC/行情/新闻（约 30–60 秒后自动刷新）。
+          </div>
+          <label class="field-lbl" for="gh-token-input">本机 GitHub Token（可选，仅存 localStorage）</label>
+          <input class="field-input mono" id="gh-token-input" type="password" placeholder="github_pat_..." autocomplete="off" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+            <button class="btn-full" id="btn-trigger-actions" style="margin-top:0;">一键触发云端抓取</button>
+            <a class="btn-full secondary" style="margin-top:0;text-align:center;" href="https://github.com/ppqaf/elnino-agri-radar/actions/workflows/update-data.yml" target="_blank" rel="noopener">前往 Actions 手动跑</a>
+          </div>
+          <div id="actions-dispatch-status" style="font-size:11.5px;color:var(--text-secondary);margin-top:7px;"></div>
+        </div>
+      </div>
+
+      <!-- Modal Pane 2: Mobile Parameter Calibration -->
+      <div id="mpane-calibrate" style="display:none;">
+        <div class="strat-box">
+          <div class="strat-body" style="margin-bottom:10px;">
+            在重大官报（如 NOAA 月度 RONI、MPOB 库存、油价异动）刚发布时，您可先在此手动录入最新数值，毫秒级重算全站 AEIT 温度计与四级风控红绿灯（仅存本机）。
+          </div>
+          <div class="calc-grid">
+            <div>
+              <label class="field-lbl" for="cal-roni">NOAA RONI (°C)</label>
+              <input class="field-input num" id="cal-roni" type="number" step="0.05" />
+            </div>
+            <div>
+              <label class="field-lbl" for="cal-nino34">周度 Niño 3.4 (°C)</label>
+              <input class="field-input num" id="cal-nino34" type="number" step="0.1" />
+            </div>
+            <div>
+              <label class="field-lbl" for="cal-brent">布伦特原油 (USD/bbl)</label>
+              <input class="field-input num" id="cal-brent" type="number" step="0.5" />
+            </div>
+            <div>
+              <label class="field-lbl" for="cal-soi">BoM 30日 SOI</label>
+              <input class="field-input num" id="cal-soi" type="number" step="0.5" />
+            </div>
+          </div>
+          <button class="btn-full" id="btn-apply-cal">应用校准并重算温度计</button>
+          <button class="btn-full secondary" id="btn-clear-cal">清除本机校准 · 恢复云端官方值</button>
+        </div>
+      </div>
+
+      <!-- Modal Pane 3: Add to iPhone Home Screen Guide -->
+      <div id="mpane-ios" style="display:none;">
+        <div class="strat-box">
+          <div class="strat-title">三步安装为 iPhone 原生全屏 App</div>
+          <div class="strat-body">
+            1. 请使用苹果手机自带的 <strong>Safari 浏览器</strong> 打开本页。<br />
+            2. 点击底部工具栏正中央的 <strong>「分享」按钮（方框带向上箭头）</strong>。<br />
+            3. 向下滑动并点击 <strong>「添加到主屏幕」</strong> → 点击右上角 <strong>「添加」</strong>，即可在桌面获得无浏览器地址栏的全屏投研终端。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
