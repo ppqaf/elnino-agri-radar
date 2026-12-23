@@ -67,6 +67,32 @@ def round2(val: float) -> float:
     return round(float(val), 2)
 
 
+def is_mostly_chinese(text: str) -> bool:
+    if not text:
+        return False
+    zh = len(re.findall(r"[\u4e00-\u9fff]", text))
+    return zh >= max(4, len(text) * 0.25)
+
+
+def translate_to_zh(text: str) -> str:
+    """Translates English climate/agri headlines to natural Chinese with safe fallback."""
+    clean = (text or "").strip()
+    if not clean or is_mostly_chinese(clean):
+        return clean
+    try:
+        url = (
+            "https://translate.googleapis.com/translate_a/single"
+            "?client=gtx&sl=en&tl=zh-CN&dt=t&q=" + urllib.parse.quote(clean[:450])
+        )
+        j = fetch_json(url, timeout=6)
+        translated = "".join(seg[0] for seg in j[0] if seg and seg[0]).strip()
+        if translated:
+            return translated
+    except Exception:
+        pass
+    return clean
+
+
 # ---------------------------------------------------------------------------
 # 1. CLIMATE & HYDROLOGICAL COLLECTORS (NOAA CPC / PSL / NCEI / NWPS / BoM)
 # ---------------------------------------------------------------------------
@@ -995,6 +1021,15 @@ def collect_intelligence_feed(noaa_disc: Dict[str, Any], bom: Dict[str, Any]) ->
                 "live": False,
             },
         ])
+    # Translate English headlines & summaries to crisp Chinese while keeping original English for verification
+    for item in deduped[:24]:
+        orig_title = item.get("title", "")
+        orig_sum = item.get("summary", "")
+        if not is_mostly_chinese(orig_title):
+            item["title_en"] = orig_title
+            item["title"] = translate_to_zh(orig_title)
+        if orig_sum and not is_mostly_chinese(orig_sum):
+            item["summary"] = translate_to_zh(orig_sum)
     return deduped[:24]
 
 
@@ -1590,8 +1625,8 @@ def build_dashboard() -> Dict[str, Any]:
             "source_url": "https://pancanal.com/en/maritime-services/advisories-to-shipping/",
         },
         "mississippi": {
-            "name": "美国密西西比河（孟菲斯站）",
-            "metric": f"实测水位 {memphis['stage_ft']} ft · 流量 {memphis['flow_kcfs']} kcfs",
+            "name": "密西西比河（孟菲斯站）",
+            "metric": f"{memphis['stage_ft']} ft · {memphis['flow_kcfs']} kcfs",
             "alert": "低水位后回升至均值上方（Q3驳船费曾同比+34%）" if memphis["stage_ft"] >= 0 else "跌破0英尺低水位警报！",
             "level": "red" if memphis["stage_ft"] < 0 else "green",
             "as_of": memphis["as_of"],
@@ -1599,8 +1634,8 @@ def build_dashboard() -> Dict[str, Any]:
             "source_url": memphis["source_url"],
         },
         "parana": {
-            "name": "阿根廷巴拉那河（罗萨里奥港）",
-            "metric": "水位 5.00 m（警戒疏散线 5.30 m）",
+            "name": "巴拉那河（罗萨里奥港）",
+            "metric": "水位 5.00 m（警戒 5.30 m）",
             "alert": "上游巴西南部暴雨，INA预计2027年1月底触及5.30m疏散线",
             "level": "red",
             "as_of": "2026-12-20",
@@ -1608,20 +1643,48 @@ def build_dashboard() -> Dict[str, Any]:
         },
         "fertilizer_dap": {
             "name": "磷酸二铵（DAP 磷肥）",
-            "metric": "779.80 USD/t（历史实际价第83百分位）",
+            "metric": "$779.8/t（83%分位）",
             "alert": "中国暂停磷肥出口 + 硫磺紧缺，挤压南美与马来施肥利润",
             "level": "red",
-            "as_of": "2026-11 (World Bank Pink Sheet)",
+            "as_of": "2026-11",
             "source_url": "https://www.worldbank.org/en/research/commodity-markets",
         },
         "fertilizer_urea": {
             "name": "东欧尿素（氮肥）",
-            "metric": "414.40 USD/t（自4月857峰值回落超半数）",
-            "alert": "阶段性企稳（历史62百分位），分化显著低于磷肥",
+            "metric": "$414.4/t（62%分位）",
+            "alert": "自4月$857峰值回落超半数，阶段性企稳且显著弱于磷肥",
             "level": "green",
-            "as_of": "2026-11 (World Bank Pink Sheet)",
+            "as_of": "2026-11",
             "source_url": "https://www.worldbank.org/en/research/commodity-markets",
         },
+    }
+
+    # System automatic judgment (do not push phase/profile guesswork onto user)
+    jas_ln = noaa_disc.get("jas_lanina_prob", 51)
+    red_valves = sum(1 for v in risk_valves if v["level"] == "red")
+    amber_valves = sum(1 for v in risk_valves if v["level"] == "amber")
+    active_phase = "h2" if (jas_ln >= 60 or (now.year >= 2027 and now.month >= 6)) else "h1"
+    rec_profile = "conservative" if red_valves > 0 else ("balanced" if amber_valves > 0 else "aggressive")
+    q1_names = [c["name"] for c in commodities if c["quadrant"]["code"] == "Q1"]
+    top_q1_str = "、".join(q1_names[:4]) if q1_names else "棕榈油、白糖"
+
+    system_guidance = {
+        "active_phase": active_phase,
+        "phase_label": "2027 H1 · 热带左侧主升期" if active_phase == "h1" else "2027 H2 · 拉尼娜换挡接力期",
+        "phase_reason": (
+            f"当前 RONI +{roni['value']:.2f}°C 处峰值平台、JAS 拉尼娜概率 {jas_ln}%（未破 60% 换挡线），系统自动锁定上半年热带左侧主线"
+            if active_phase == "h1"
+            else f"JAS 拉尼娜概率已升至 {jas_ln}%，系统自动切换至下半年玉米/大豆拉尼娜接力预案"
+        ),
+        "recommended_profile": rec_profile,
+        "recommended_leverage": 1.2 if red_valves > 0 else 1.5,
+        "action_headline": (
+            f"左侧建仓窗口：优先布局 {top_q1_str}（现实紧缺而盘面尚冷）；避开大豆单边多头与高拥挤棉花追高。"
+            if aeit_summary["alpha_gap"] >= 15
+            else "盘面预期差收窄：以底仓趋势持有为主，严守四级风控熔断红线。"
+        ),
+        "red_valves": red_valves,
+        "amber_valves": amber_valves,
     }
 
     # 18 Official Public Data Sources Registry (Section 6.1)
@@ -1666,7 +1729,7 @@ def build_dashboard() -> Dict[str, Any]:
     dashboard = {
         "meta": {
             "app_name": "厄尔尼诺农产品投资监测雷达 (AEIT)",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "generated_at_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "generated_at_cst": (now + dt.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M CST"),
             "report_baseline_date": "2026-12-22",
@@ -1677,6 +1740,7 @@ def build_dashboard() -> Dict[str, Any]:
             "cftc_as_of": cftc["as_of"],
             "repo": "ppqaf/elnino-agri-radar",
         },
+        "system_guidance": system_guidance,
         "aeit_summary": aeit_summary,
         "backtest_stats": {
             "sample_desc": "2015–16 & 2023–24 双周期 · 10大核心品种 · 190个季度截面（110个完整4Q远期样本）",
