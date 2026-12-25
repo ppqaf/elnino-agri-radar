@@ -2,8 +2,8 @@
   "meta": {
     "app_name": "厄尔尼诺农产品投资监测雷达 (AEIT)",
     "version": "1.1.0",
-    "generated_at_utc": "2026-12-24T19:36:44Z",
-    "generated_at_cst": "2026-12-25 03:36 CST",
+    "generated_at_utc": "2026-12-25T06:36:27Z",
+    "generated_at_cst": "2026-12-25 14:36 CST",
     "report_baseline_date": "2026-12-22",
     "live_engines_ok": 13,
     "live_engines_total": 13,
@@ -648,17 +648,6 @@
         "pct_3y": 7.8,
         "iso_weeks_count": 156
       },
-      "corn": {
-        "code": "002602",
-        "label": "CBOT 玉米",
-        "date": "2026-12-21",
-        "mm_net": -227812,
-        "wow_change": -24676,
-        "oi": 2349930,
-        "pct_52w": 0.0,
-        "pct_3y": 16.1,
-        "iso_weeks_count": 156
-      },
       "soybeans": {
         "code": "005602",
         "label": "CBOT 大豆",
@@ -681,15 +670,15 @@
         "pct_3y": 37.8,
         "iso_weeks_count": 156
       },
-      "wheat": {
-        "code": "001602",
-        "label": "CBOT SRW 小麦",
+      "corn": {
+        "code": "002602",
+        "label": "CBOT 玉米",
         "date": "2026-12-21",
-        "mm_net": -81876,
-        "wow_change": 4287,
-        "oi": 641099,
-        "pct_52w": 23.0,
-        "pct_3y": 31.8,
+        "mm_net": -227812,
+        "wow_change": -24676,
+        "oi": 2349930,
+        "pct_52w": 0.0,
+        "pct_3y": 16.1,
         "iso_weeks_count": 156
       },
       "cotton": {
@@ -723,6 +712,17 @@
         "oi": 216734,
         "pct_52w": 64.1,
         "pct_3y": 16.6,
+        "iso_weeks_count": 156
+      },
+      "wheat": {
+        "code": "001602",
+        "label": "CBOT SRW 小麦",
+        "date": "2026-12-21",
+        "mm_net": -81876,
+        "wow_change": 4287,
+        "oi": 641099,
+        "pct_52w": 23.0,
+        "pct_3y": 31.8,
         "iso_weeks_count": 156
       },
       "sugar": {
@@ -967,11 +967,11 @@
       "label": "美元/巴西雷亚尔",
       "unit": "BRL",
       "price": 5.6487,
-      "chg_1d_pct": 0.06,
+      "chg_1d_pct": 0.0,
       "chg_1m_pct": 1.8,
       "yoy_pct": 4.2,
       "pct_52w": 62.0,
-      "as_of": "2026-12-24",
+      "as_of": "2026-12-25",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/USDBRL%3DX"
     },
@@ -980,11 +980,11 @@
       "label": "美元/马币林吉特",
       "unit": "MYR",
       "price": 4.155,
-      "chg_1d_pct": -0.26,
+      "chg_1d_pct": 0.0,
       "chg_1m_pct": 0.6,
       "yoy_pct": 1.5,
       "pct_52w": 50.0,
-      "as_of": "2026-12-24",
+      "as_of": "2026-12-25",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/USDMYR%3DX"
     },
@@ -992,12 +992,12 @@
       "symbol": "USDCNY=X",
       "label": "美元/人民币",
       "unit": "CNY",
-      "price": 6.6785,
-      "chg_1d_pct": 0.0,
+      "price": 6.6846,
+      "chg_1d_pct": 0.09,
       "chg_1m_pct": 0.2,
       "yoy_pct": 0.4,
       "pct_52w": 55.0,
-      "as_of": "2026-12-24",
+      "as_of": "2026-12-25",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/USDCNY%3DX"
     },
@@ -1005,12 +1005,12 @@
       "symbol": "DX-Y.NYB",
       "label": "美元指数 DXY",
       "unit": "pts",
-      "price": 106.11,
-      "chg_1d_pct": -0.21,
+      "price": 106.17,
+      "chg_1d_pct": 0.05,
       "chg_1m_pct": 0.5,
       "yoy_pct": 1.2,
       "pct_52w": 58.0,
-      "as_of": "2026-12-24",
+      "as_of": "2026-12-25",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB"
     }
@@ -1020,56 +1020,56 @@
       "code": "P0",
       "name": "棕榈油连续",
       "exchange": "DCE 大商所",
-      "price": 9445.0,
-      "chg_pct": 0.99,
+      "price": 9330.0,
+      "chg_pct": -0.24,
       "unit": "CNY/吨",
       "status": "live",
       "source_url": "https://finance.sina.com.cn/futures/quotes/P0.shtml",
-      "date": "2026-12-24"
+      "date": "2026-12-25"
     },
     "RU0": {
       "code": "RU0",
       "name": "天然橡胶连续",
       "exchange": "SHFE 上期所",
-      "price": 20345.0,
-      "chg_pct": 1.29,
+      "price": 20225.0,
+      "chg_pct": 0.7,
       "unit": "CNY/吨",
       "status": "live",
       "source_url": "https://finance.sina.com.cn/futures/quotes/RU0.shtml",
-      "date": "2026-12-24"
+      "date": "2026-12-25"
     },
     "NR0": {
       "code": "NR0",
       "name": "20号胶连续",
       "exchange": "INE 能源中心",
-      "price": 17455.0,
-      "chg_pct": 1.31,
+      "price": 17340.0,
+      "chg_pct": 0.64,
       "unit": "CNY/吨",
       "status": "live",
       "source_url": "https://finance.sina.com.cn/futures/quotes/NR0.shtml",
-      "date": "2026-12-24"
+      "date": "2026-12-25"
     },
     "SR0": {
       "code": "SR0",
       "name": "白糖连续",
       "exchange": "CZCE 郑商所",
-      "price": 5110.0,
-      "chg_pct": -0.93,
+      "price": 5106.0,
+      "chg_pct": -1.01,
       "unit": "CNY/吨",
       "status": "live",
       "source_url": "https://finance.sina.com.cn/futures/quotes/SR0.shtml",
-      "date": "2026-12-24"
+      "date": "2026-12-25"
     },
     "C0": {
       "code": "C0",
       "name": "玉米连续",
       "exchange": "DCE 大商所",
-      "price": 2129.0,
-      "chg_pct": 0.09,
+      "price": 2157.0,
+      "chg_pct": 1.41,
       "unit": "CNY/吨",
       "status": "live",
       "source_url": "https://finance.sina.com.cn/futures/quotes/C0.shtml",
-      "date": "2026-12-24"
+      "date": "2026-12-25"
     }
   },
   "logistics": {
@@ -1083,10 +1083,10 @@
     },
     "mississippi": {
       "name": "密西西比河（孟菲斯站）",
-      "metric": "10.88 ft · 490.0 kcfs",
+      "metric": "10.62 ft · 483.0 kcfs",
       "alert": "低水位后回升至均值上方（Q3驳船费曾同比+34%）",
       "level": "green",
-      "as_of": "2026-12-24",
+      "as_of": "2026-12-25",
       "status": "live",
       "source_url": "https://water.noaa.gov/gauges/memt1"
     },
@@ -1141,7 +1141,7 @@
         "mkt": -1.7
       },
       "lag_quarters": "4–5季度（9–16个月花序流产峰）",
-      "price_display": "BMD 4,727 MYR/t (+17% YoY) · 马来现货 4,295 | 国内 棕榈油连续 9445元(+1.0%)",
+      "price_display": "BMD 4,727 MYR/t (+17% YoY) · 马来现货 4,295 | 国内 棕榈油连续 9330元(-0.2%)",
       "cftc_display": "替代美豆油CFTC基金净仓 -3,503 手（3年38% / 52周27%分位，截至 2026-12-21）",
       "cftc_raw": {
         "code": "007601",
@@ -1171,12 +1171,12 @@
         "code": "P0",
         "name": "棕榈油连续",
         "exchange": "DCE 大商所",
-        "price": 9445.0,
-        "chg_pct": 0.99,
+        "price": 9330.0,
+        "chg_pct": -0.24,
         "unit": "CNY/吨",
         "status": "live",
         "source_url": "https://finance.sina.com.cn/futures/quotes/P0.shtml",
-        "date": "2026-12-24"
+        "date": "2026-12-25"
       },
       "bull_thesis": "2026 H2印尼/马来旱情触发花序流产将在2027 Q2–Q4集中减产；印尼B50生柴硬推内需+11%，出口锐减14%–20%；USDA看全球库存降至九年低位1,368万吨，摩根大通看2027 Q4至5,500 MYR/t。",
       "bear_debate": "MPOB 11月库存暂处370.1万吨高位（高于5年均值65%）压制即期现货；若布油有效跌破70美元或印尼暂缓B50则逻辑削弱。",
@@ -1259,12 +1259,12 @@
         "code": "SR0",
         "name": "白糖连续",
         "exchange": "CZCE 郑商所",
-        "price": 5110.0,
-        "chg_pct": -0.93,
+        "price": 5106.0,
+        "chg_pct": -1.01,
         "unit": "CNY/吨",
         "status": "live",
         "source_url": "https://finance.sina.com.cn/futures/quotes/SR0.shtml",
-        "date": "2026-12-24"
+        "date": "2026-12-25"
       },
       "bull_thesis": "USDA看全球产量降5%至1.781亿吨、库存大降12%；摩根大通看缺口-730万吨；印度暂停乙醇分流并罕见放开至2027.7.31无限制免税进口原糖（缺口130–180万吨）；巴西E32乙醇平价锁死下限。",
       "bear_debate": "ISO/Hedgepoint仅看-20至-70万吨温和缺口，理由为泰国产量上修及20大买家缩减采购；中国国产糖增至1,340万吨，郑糖与外盘高度割裂，严禁用郑糖替代外盘做多！",
@@ -1458,7 +1458,7 @@
         "mkt": 0.0
       },
       "lag_quarters": "4–5季度（旱情+Q1落叶停割期+落叶病）",
-      "price_display": "SGX TSR20 255.7 c/kg (+45% YoY · 68%分位) | 国内 天然橡胶连续 20345元(+1.3%)",
+      "price_display": "SGX TSR20 255.7 c/kg (+45% YoY · 68%分位) | 国内 天然橡胶连续 20225元(+0.7%)",
       "cftc_display": "盘面已显性上涨，预期差收窄至+13.6°C",
       "cftc_raw": null,
       "yf_raw": {
@@ -1478,12 +1478,12 @@
         "code": "RU0",
         "name": "天然橡胶连续",
         "exchange": "SHFE 上期所",
-        "price": 20345.0,
-        "chg_pct": 1.29,
+        "price": 20225.0,
+        "chg_pct": 0.7,
         "unit": "CNY/吨",
         "status": "live",
         "source_url": "https://finance.sina.com.cn/futures/quotes/RU0.shtml",
-        "date": "2026-12-24"
+        "date": "2026-12-25"
       },
       "bull_thesis": "环太平洋产国占全球94%供应；ANRPC累计下调2026全球产量29.5万吨形成31.7万吨年度缺口；2027 Q1进入泰越印停割期，叠加91.8美元布油抬高合成胶成本底线。",
       "bear_debate": "价格同比已涨45%至68%历史分位，年末轮胎厂需求偏弱，策略宜回调低吸而非高位追多；严防A股海南橡胶等权益股“期货涨、股票跌”陷阱。",
@@ -1720,12 +1720,12 @@
         "code": "C0",
         "name": "玉米连续",
         "exchange": "DCE 大商所",
-        "price": 2129.0,
-        "chg_pct": 0.09,
+        "price": 2157.0,
+        "chg_pct": 1.41,
         "unit": "CNY/吨",
         "status": "live",
         "source_url": "https://finance.sina.com.cn/futures/quotes/C0.shtml",
-        "date": "2026-12-24"
+        "date": "2026-12-25"
       },
       "bull_thesis": "USDA 12月大砍全球产量950万吨，全球库消比跌至21.5%十一年新低（摩根大通看2003/04来最大缺口）；马托格罗索2027年3–5月二季玉米灌浆降水预报仅均值84%；一旦Q1播期受阻或H2转拉尼娜，近20万手净空将触发剧烈轧空。",
       "bear_debate": "美玉米自身期末库存18.58亿蒲式耳偏宽、出口遭下调，短期缺乏单边爆发催化剂，属「H1潜伏、H2接力」品种。",
@@ -2079,9 +2079,9 @@
   ],
   "intelligence": [
     {
-      "title": "NOAA CPC官方诊断：厄尔尼诺预警（2027年第一季度维持强至极强>81%，H2转拉尼娜~51%）",
+      "title": "NOAA CPC 官方诊断：El Niño Advisory（2027 Q1 维持强至极强 >81%，H2 转拉尼娜 ~51%）",
       "zh_tag": "官方气象定调 · NOAA CPC",
-      "summary": "强到非常强的厄尔尼诺现象可能会持续到 2027 年 1 月至 3 月（可能性仍大于 81%），然后在北半球春季减弱。",
+      "summary": "A strong-to-very strong El Niño is likely through January-March 2027 (remaining greater than an 81% chance), before weakening through the Northern Hemisphere spring.",
       "source": "NOAA CPC",
       "published": "2026-12-10",
       "category": "climate",
@@ -2102,9 +2102,31 @@
       "pinned": true
     },
     {
-      "title": "关于粮食安全和气候变化您需要了解什么",
+      "title": "Sugar Prices Settle Lower in Thin Holiday Trade",
+      "zh_tag": "白糖/乙醇政策 · 谷物供需/USDA",
+      "summary": "March NY world sugar #11 (SBH27 ) closed down -0.17 (-0.96%) on Thursday, and March London ICE white sugar #5 (SWH27 ) closed down -3.60 (-0.70%). Sugar prices settled lower on Thu",
+      "source": "Yahoo Finance",
+      "published": "2026-12-24",
+      "category": "supply",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/sugar-prices-settle-lower-thin-192419364.html",
+      "live": true,
+      "title_en": "Sugar Prices Settle Lower in Thin Holiday Trade"
+    },
+    {
+      "title": "Cocoa Prices Supported by West African Crop Concerns",
+      "zh_tag": "可可/西非产区 · 谷物供需/USDA",
+      "summary": "March ICE NY cocoa (CCH27 ) is down -37 (-0.65%) today, and March ICE London cocoa #7 (CAH27 ) closed up +43 (+0.90%). Cocoa prices are mixed today, with London cocoa climbing to a",
+      "source": "Yahoo Finance",
+      "published": "2026-12-24",
+      "category": "supply",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/cocoa-prices-supported-west-african-165105406.html",
+      "live": true,
+      "title_en": "Cocoa Prices Supported by West African Crop Concerns"
+    },
+    {
+      "title": "What You Need to Know About Food Security and Climate Change",
       "zh_tag": "世界银行 · 宏观与商品",
-      "summary": "了解气候变化如何影响当今的全球粮食安全以及我们对未来的期望。",
+      "summary": "Learn how climate change is affecting global food security today and what can we expect in the future.",
       "source": "World Bank Official",
       "published": "2022-10-17",
       "category": "institutional",
@@ -2113,9 +2135,9 @@
       "title_en": "What You Need to Know About Food Security and Climate Change"
     },
     {
-      "title": "在能源价格下跌的带动下，2015年大宗商品价格预计将全面下跌",
+      "title": "Commodity Prices Expected to Drop Across the Board in 2015, Led by Energy Price declines",
       "zh_tag": "世界银行 · 宏观与商品",
-      "summary": "在能源价格下跌的带动下，2015年大宗商品价格预计将全面下跌",
+      "summary": "Commodity Prices Expected to Drop Across the Board in 2015, Led by Energy Price declines",
       "source": "World Bank Official",
       "published": "2015-10-20",
       "category": "institutional",
@@ -2124,9 +2146,9 @@
       "title_en": "Commodity Prices Expected to Drop Across the Board in 2015, Led by Energy Price declines"
     },
     {
-      "title": "严重干旱导致粮食价格上涨，威胁到穷人",
+      "title": "Severe Droughts Drive Food Prices Higher, Threatening the Poor",
       "zh_tag": "世界银行 · 宏观与商品",
-      "summary": "世界银行表示，由于美国和东欧的干旱和高温，7月份全球食品价格较一个月前飙升10%",
+      "summary": "World Bank says global food prices soared by 10 percent in July from a month ago from droughts and high temperatures in the U.S. and Eastern Europe",
       "source": "World Bank Official",
       "published": "2012-08-30",
       "category": "institutional",
@@ -2135,9 +2157,9 @@
       "title_en": "Severe Droughts Drive Food Prices Higher, Threatening the Poor"
     },
     {
-      "title": "马拉维新经济监测报告呼吁致力于经济改革以维持正在出现的复苏",
+      "title": "New Malawi Economic Monitor Calls for Commitment to Economic Reforms to Sustain the Emerging Recovery",
       "zh_tag": "世界银行 · 宏观与商品",
-      "summary": "由于政府于 2023 年为稳定经济而采取的大胆改革，马拉维的中期增长前景正在改善，尽管其他众多下行风险与",
+      "summary": "Malawi’s medium-term growth outlook is improving because of bold reforms undertaken by Government in 2023 to stabilize the economy, although other numerous downside risks related t",
       "source": "World Bank Official",
       "published": "2024-02-27",
       "category": "institutional",
