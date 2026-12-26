@@ -2,8 +2,8 @@
   "meta": {
     "app_name": "厄尔尼诺农产品投资监测雷达 (AEIT)",
     "version": "1.1.0",
-    "generated_at_utc": "2026-12-26T01:06:49Z",
-    "generated_at_cst": "2026-12-26 09:06 CST",
+    "generated_at_utc": "2026-12-26T06:20:21Z",
+    "generated_at_cst": "2026-12-26 14:20 CST",
     "report_baseline_date": "2026-12-22",
     "live_engines_ok": 13,
     "live_engines_total": 13,
@@ -1083,7 +1083,7 @@
     },
     "mississippi": {
       "name": "密西西比河（孟菲斯站）",
-      "metric": "10.19 ft · 473.0 kcfs",
+      "metric": "10.01 ft · 469.0 kcfs",
       "alert": "低水位后回升至均值上方（Q3驳船费曾同比+34%）",
       "level": "green",
       "as_of": "2026-12-26",
@@ -2100,6 +2100,61 @@
       "url": "https://www.bom.gov.au/climate/enso/",
       "live": true,
       "pinned": true
+    },
+    {
+      "title": "假期交易清淡，食糖价格走低",
+      "zh_tag": "白糖/乙醇政策 · 谷物供需/USDA",
+      "summary": "周四，3 月纽约世界糖 11 号 (SBH27) 收盘下跌 -0.17 (-0.96%)，3 月伦敦 ICE 白糖 5 号 (SWH27) 收盘下跌 -3.60 (-0.70%)。周四食糖价格走低",
+      "source": "Yahoo Finance",
+      "published": "2026-12-24",
+      "category": "supply",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/sugar-prices-settle-lower-thin-192419364.html",
+      "live": true,
+      "title_en": "Sugar Prices Settle Lower in Thin Holiday Trade"
+    },
+    {
+      "title": "厄尔尼诺现象对 2027 年全球粮食供应造成价格压力",
+      "zh_tag": "ENSO/太平洋环流 · 谷物供需/USDA",
+      "summary": "预计厄尔尼诺天气现象将是自 1950 年有记录以来最强烈的一次，这将扰乱主要地区的降雨...",
+      "source": "Philippine News Agency",
+      "published": "2026-12-24",
+      "category": "supply",
+      "url": "https://www.pna.gov.ph/article/el-nino-threatens-global-food-supply-with-price-pressures-through-2027",
+      "live": true,
+      "title_en": "El Niño threatens global food supply with price pressures through 2027"
+    },
+    {
+      "title": "Goehring & Rozencwajg 2026 年第三季度自然资源市场评论",
+      "zh_tag": "主产区供需动态",
+      "summary": "Goehring & Rozencwajg 分析了 2026 年石油、铀、铂、煤炭、黄金和铜的商品差异。立即阅读他们的 2027 年逆向展望。",
+      "source": "Seeking Alpha",
+      "published": "2026-12-22",
+      "category": "supply",
+      "url": "https://seekingalpha.com/article/4979826-goehring-and-rozencwajg-q3-2026-natural-resource-market-commentary",
+      "live": true,
+      "title_en": "Goehring & Rozencwajg Q3 2026 Natural Resource Market Commentary"
+    },
+    {
+      "title": "南南贸易合作：东盟和非洲 – 分析",
+      "zh_tag": "主产区供需动态",
+      "summary": "尽管全球多边贸易体系面临地缘政治挑战，但更多的贸易区块正在寻求贸易联系以向前发展。例如， ...",
+      "source": "Eurasia Review",
+      "published": "2026-12-14",
+      "category": "supply",
+      "url": "https://www.eurasiareview.com/15122026-south-and-south-trade-cooperation-asean-and-africa-analysis/",
+      "live": true,
+      "title_en": "South And South Trade Cooperation: ASEAN And Africa – Analysis"
+    },
+    {
+      "title": "科特迪瓦可可项目成为第一个在非洲开发银行适应机制下注册的项目",
+      "zh_tag": "可可/西非产区",
+      "summary": "非洲开发银行制定了适应效益机制，以吸引发展中国家在气候适应方面的更多公共和私人投资。",
+      "source": "Devdiscourse",
+      "published": "2026-12-21",
+      "category": "supply",
+      "url": "https://www.devdiscourse.com/article/business/4024263-ivorian-cocoa-project-becomes-first-to-register-under-afdbs-adaptation-mechanism",
+      "live": true,
+      "title_en": "Ivorian Cocoa Project Becomes First to Register Under AfDB’s Adaptation Mechanism"
     },
     {
       "title": "关于粮食安全和气候变化您需要了解什么",
