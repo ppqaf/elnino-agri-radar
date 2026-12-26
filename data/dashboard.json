@@ -2,8 +2,8 @@
   "meta": {
     "app_name": "厄尔尼诺农产品投资监测雷达 (AEIT)",
     "version": "1.1.0",
-    "generated_at_utc": "2026-12-25T19:23:18Z",
-    "generated_at_cst": "2026-12-26 03:23 CST",
+    "generated_at_utc": "2026-12-26T01:06:49Z",
+    "generated_at_cst": "2026-12-26 09:06 CST",
     "report_baseline_date": "2026-12-22",
     "live_engines_ok": 13,
     "live_engines_total": 13,
@@ -971,7 +971,7 @@
       "chg_1m_pct": 1.8,
       "yoy_pct": 4.2,
       "pct_52w": 62.0,
-      "as_of": "2026-12-25",
+      "as_of": "2026-12-26",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/USDBRL%3DX"
     },
@@ -984,7 +984,7 @@
       "chg_1m_pct": 0.6,
       "yoy_pct": 1.5,
       "pct_52w": 50.0,
-      "as_of": "2026-12-25",
+      "as_of": "2026-12-26",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/USDMYR%3DX"
     },
@@ -997,7 +997,7 @@
       "chg_1m_pct": 0.2,
       "yoy_pct": 0.4,
       "pct_52w": 55.0,
-      "as_of": "2026-12-25",
+      "as_of": "2026-12-26",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/USDCNY%3DX"
     },
@@ -1010,7 +1010,7 @@
       "chg_1m_pct": 0.5,
       "yoy_pct": 1.2,
       "pct_52w": 58.0,
-      "as_of": "2026-12-25",
+      "as_of": "2026-12-26",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB"
     }
@@ -1083,10 +1083,10 @@
     },
     "mississippi": {
       "name": "密西西比河（孟菲斯站）",
-      "metric": "10.31 ft · 476.0 kcfs",
+      "metric": "10.19 ft · 473.0 kcfs",
       "alert": "低水位后回升至均值上方（Q3驳船费曾同比+34%）",
       "level": "green",
-      "as_of": "2026-12-25",
+      "as_of": "2026-12-26",
       "status": "live",
       "source_url": "https://water.noaa.gov/gauges/memt1"
     },
@@ -2100,17 +2100,6 @@
       "url": "https://www.bom.gov.au/climate/enso/",
       "live": true,
       "pinned": true
-    },
-    {
-      "title": "加强东北风可能会在圣诞节后带来更多降雨和风",
-      "zh_tag": "全球气象官方监测",
-      "summary": "气象学家警告说，这场风暴将“非常恶劣”，海岸将有风雨，内陆将有降雪。",
-      "source": "USA TODAY",
-      "published": "2026-12-25",
-      "category": "climate",
-      "url": "https://www.usatoday.com/story/news/nation/2026/12/25/noreaster-rain-winds-forecast/93377327007/",
-      "live": true,
-      "title_en": "Strengthening nor'easter could bring more rain, winds post-Christmas"
     },
     {
       "title": "关于粮食安全和气候变化您需要了解什么",
