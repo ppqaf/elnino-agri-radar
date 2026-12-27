@@ -2,8 +2,8 @@
   "meta": {
     "app_name": "厄尔尼诺农产品投资监测雷达 (AEIT)",
     "version": "1.1.0",
-    "generated_at_utc": "2026-12-27T06:09:13Z",
-    "generated_at_cst": "2026-12-27 14:09 CST",
+    "generated_at_utc": "2026-12-27T18:31:37Z",
+    "generated_at_cst": "2026-12-28 02:31 CST",
     "report_baseline_date": "2026-12-22",
     "live_engines_ok": 13,
     "live_engines_total": 13,
@@ -1083,7 +1083,7 @@
     },
     "mississippi": {
       "name": "密西西比河（孟菲斯站）",
-      "metric": "9.18 ft · 450.0 kcfs",
+      "metric": "8.81 ft · 442.0 kcfs",
       "alert": "低水位后回升至均值上方（Q3驳船费曾同比+34%）",
       "level": "green",
       "as_of": "2026-12-27",
@@ -2100,17 +2100,6 @@
       "url": "https://www.bom.gov.au/climate/enso/",
       "live": true,
       "pinned": true
-    },
-    {
-      "title": "阿根廷洪水：巴拉那河水位上涨可能使东北部危机恶化",
-      "zh_tag": "航运/农资能源",
-      "summary": "由于上涨的水位扰乱了道路并迫使通往巴拉圭的一座重要桥梁关闭，成千上万的家庭受到影响......",
-      "source": "Buenos Aires Herald",
-      "published": "2026-12-22",
-      "category": "logistics",
-      "url": "https://buenosairesherald.com/society/argentina-floods-rise-of-parana-river-threatens-to-worsen-crisis-in-northeast",
-      "live": true,
-      "title_en": "Argentina floods: rise of Paraná River threatens to worsen crisis in northeast"
     },
     {
       "title": "关于粮食安全和气候变化您需要了解什么",
