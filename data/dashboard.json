@@ -2,8 +2,8 @@
   "meta": {
     "app_name": "厄尔尼诺农产品投资监测雷达 (AEIT)",
     "version": "1.1.0",
-    "generated_at_utc": "2026-12-26T18:15:05Z",
-    "generated_at_cst": "2026-12-27 02:15 CST",
+    "generated_at_utc": "2026-12-27T06:09:13Z",
+    "generated_at_cst": "2026-12-27 14:09 CST",
     "report_baseline_date": "2026-12-22",
     "live_engines_ok": 13,
     "live_engines_total": 13,
@@ -971,7 +971,7 @@
       "chg_1m_pct": 1.8,
       "yoy_pct": 4.2,
       "pct_52w": 62.0,
-      "as_of": "2026-12-26",
+      "as_of": "2026-12-27",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/USDBRL%3DX"
     },
@@ -984,7 +984,7 @@
       "chg_1m_pct": 0.6,
       "yoy_pct": 1.5,
       "pct_52w": 50.0,
-      "as_of": "2026-12-26",
+      "as_of": "2026-12-27",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/USDMYR%3DX"
     },
@@ -997,7 +997,7 @@
       "chg_1m_pct": 0.2,
       "yoy_pct": 0.4,
       "pct_52w": 55.0,
-      "as_of": "2026-12-26",
+      "as_of": "2026-12-27",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/USDCNY%3DX"
     },
@@ -1010,7 +1010,7 @@
       "chg_1m_pct": 0.5,
       "yoy_pct": 1.2,
       "pct_52w": 58.0,
-      "as_of": "2026-12-26",
+      "as_of": "2026-12-27",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB"
     }
@@ -1083,10 +1083,10 @@
     },
     "mississippi": {
       "name": "密西西比河（孟菲斯站）",
-      "metric": "9.64 ft · 460.0 kcfs",
+      "metric": "9.18 ft · 450.0 kcfs",
       "alert": "低水位后回升至均值上方（Q3驳船费曾同比+34%）",
       "level": "green",
-      "as_of": "2026-12-26",
+      "as_of": "2026-12-27",
       "status": "live",
       "source_url": "https://water.noaa.gov/gauges/memt1"
     },
@@ -2102,37 +2102,15 @@
       "pinned": true
     },
     {
-      "title": "地图显示圣诞节后几天可能有数百万人遭受炸弹旋风袭击",
-      "zh_tag": "全球气象官方监测",
-      "summary": "“重大沿海风暴”可能会带来大雨、降雪、强风和洪水，因为预报员预计会出现更恶劣的天气。",
-      "source": "Yahoo",
-      "published": "2026-12-26",
-      "category": "climate",
-      "url": "https://www.yahoo.com/news/weather-news/articles/map-shows-where-millions-could-130901667.html",
+      "title": "阿根廷洪水：巴拉那河水位上涨可能使东北部危机恶化",
+      "zh_tag": "航运/农资能源",
+      "summary": "由于上涨的水位扰乱了道路并迫使通往巴拉圭的一座重要桥梁关闭，成千上万的家庭受到影响......",
+      "source": "Buenos Aires Herald",
+      "published": "2026-12-22",
+      "category": "logistics",
+      "url": "https://buenosairesherald.com/society/argentina-floods-rise-of-parana-river-threatens-to-worsen-crisis-in-northeast",
       "live": true,
-      "title_en": "Map shows where millions could be hit by bomb cyclone days after Christmas"
-    },
-    {
-      "title": "加州准备应对大风暴、洪水和塞拉雪",
-      "zh_tag": "全球气象官方监测",
-      "summary": "加州面临为期一周的太平洋风暴，在新年假期期间带来大雨、洪水风险和内华达山脉的积雪。",
-      "source": "The Detroit News",
-      "published": "2026-12-26",
-      "category": "climate",
-      "url": "https://www.detroitnews.com/story/news/state/california/2026/12/26/california-storms-heavy-rain-flooding-sierra-nevada-snow-new-years-forecast/93382264007/",
-      "live": true,
-      "title_en": "California braces for major storms, flooding and Sierra snow"
-    },
-    {
-      "title": "圣诞大潮将重返加州——厄尔尼诺现象、风暴和海平面上升结合起来会加剧损害",
-      "zh_tag": "ENSO/太平洋环流",
-      "summary": "2026 年 11 月席卷加州海岸的大潮打破了验潮仪的记录，淹没了沿海街道和房屋，并摧毁了码头和海堤。现在，阿诺特",
-      "source": "U.S. News & World Report",
-      "published": "2026-12-25",
-      "category": "climate",
-      "url": "https://www.usnews.com/news/national-news/articles/2026-12-25/king-tides-are-returning-to-california-for-christmas-heres-how-el-nino-storms-and-sea-level-rise-combine-to-supercharge-the-damage",
-      "live": true,
-      "title_en": "King Tides are Returning to California for Christmas – Here’s How El Niño, Storms and Sea‑level Rise Combine to Supercharge the Damage"
+      "title_en": "Argentina floods: rise of Paraná River threatens to worsen crisis in northeast"
     },
     {
       "title": "关于粮食安全和气候变化您需要了解什么",
