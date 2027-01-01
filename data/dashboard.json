@@ -2,8 +2,8 @@
   "meta": {
     "app_name": "厄尔尼诺农产品投资监测雷达 (AEIT)",
     "version": "1.1.0",
-    "generated_at_utc": "2026-12-31T20:37:19Z",
-    "generated_at_cst": "2027-01-01 04:37 CST",
+    "generated_at_utc": "2027-01-01T07:21:36Z",
+    "generated_at_cst": "2027-01-01 15:21 CST",
     "report_baseline_date": "2026-12-22",
     "live_engines_ok": 13,
     "live_engines_total": 13,
@@ -466,17 +466,11 @@
       "status": "live",
       "source_name": "NOAA CPC Subsurface Heat Content (0-300m)",
       "source_url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ocean/index/heat_content_index.txt",
-      "as_of": "2026-11",
-      "eq_180_100w": 2.43,
-      "eq_all": 1.67,
+      "as_of": "2026-12",
+      "eq_180_100w": 1.58,
+      "eq_all": 0.95,
       "peak_recent": 2.93,
       "series": [
-        {
-          "date": "2025-06",
-          "eq_all": 0.36,
-          "eq_180_100w": 0.31,
-          "eq_160e_80w": 0.33
-        },
         {
           "date": "2025-07",
           "eq_all": 0.14,
@@ -578,6 +572,12 @@
           "eq_all": 1.67,
           "eq_180_100w": 2.43,
           "eq_160e_80w": 2.6
+        },
+        {
+          "date": "2026-12",
+          "eq_all": 0.95,
+          "eq_180_100w": 1.58,
+          "eq_160e_80w": 1.59
         }
       ]
     },
@@ -637,6 +637,28 @@
     "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
     "as_of": "2026-12-28",
     "items": {
+      "cocoa": {
+        "code": "073732",
+        "label": "ICE 纽约可可",
+        "date": "2026-12-28",
+        "mm_net": -10016,
+        "wow_change": 1007,
+        "oi": 214182,
+        "pct_52w": 68.1,
+        "pct_3y": 17.6,
+        "iso_weeks_count": 156
+      },
+      "sugar": {
+        "code": "080732",
+        "label": "ICE #11 原糖",
+        "date": "2026-12-28",
+        "mm_net": 111563,
+        "wow_change": -12464,
+        "oi": 1329456,
+        "pct_52w": 69.6,
+        "pct_3y": 69.6,
+        "iso_weeks_count": 156
+      },
       "arabica": {
         "code": "083731",
         "label": "ICE 阿拉比卡咖啡",
@@ -646,6 +668,28 @@
         "oi": 175601,
         "pct_52w": 14.9,
         "pct_3y": 7.2,
+        "iso_weeks_count": 156
+      },
+      "corn": {
+        "code": "002602",
+        "label": "CBOT 玉米",
+        "date": "2026-12-28",
+        "mm_net": -267588,
+        "wow_change": -39776,
+        "oi": 2304270,
+        "pct_52w": 0.0,
+        "pct_3y": 11.0,
+        "iso_weeks_count": 156
+      },
+      "wheat": {
+        "code": "001602",
+        "label": "CBOT SRW 小麦",
+        "date": "2026-12-28",
+        "mm_net": -85619,
+        "wow_change": -3743,
+        "oi": 626454,
+        "pct_52w": 20.0,
+        "pct_3y": 29.2,
         "iso_weeks_count": 156
       },
       "soybeans": {
@@ -670,17 +714,6 @@
         "pct_3y": 39.3,
         "iso_weeks_count": 156
       },
-      "corn": {
-        "code": "002602",
-        "label": "CBOT 玉米",
-        "date": "2026-12-28",
-        "mm_net": -267588,
-        "wow_change": -39776,
-        "oi": 2304270,
-        "pct_52w": 0.0,
-        "pct_3y": 11.0,
-        "iso_weeks_count": 156
-      },
       "cotton": {
         "code": "033661",
         "label": "ICE #2 棉花",
@@ -701,39 +734,6 @@
         "oi": 15494,
         "pct_52w": 100.0,
         "pct_3y": 96.8,
-        "iso_weeks_count": 156
-      },
-      "cocoa": {
-        "code": "073732",
-        "label": "ICE 纽约可可",
-        "date": "2026-12-28",
-        "mm_net": -10016,
-        "wow_change": 1007,
-        "oi": 214182,
-        "pct_52w": 68.1,
-        "pct_3y": 17.6,
-        "iso_weeks_count": 156
-      },
-      "wheat": {
-        "code": "001602",
-        "label": "CBOT SRW 小麦",
-        "date": "2026-12-28",
-        "mm_net": -85619,
-        "wow_change": -3743,
-        "oi": 626454,
-        "pct_52w": 20.0,
-        "pct_3y": 29.2,
-        "iso_weeks_count": 156
-      },
-      "sugar": {
-        "code": "080732",
-        "label": "ICE #11 原糖",
-        "date": "2026-12-28",
-        "mm_net": 111563,
-        "wow_change": -12464,
-        "oi": 1329456,
-        "pct_52w": 69.6,
-        "pct_3y": 69.6,
         "iso_weeks_count": 156
       }
     }
@@ -756,8 +756,8 @@
       "symbol": "CL=F",
       "label": "WTI 原油",
       "unit": "USD/bbl",
-      "price": 80.71,
-      "chg_1d_pct": 5.7,
+      "price": 80.74,
+      "chg_1d_pct": 5.74,
       "chg_1m_pct": 3.5,
       "yoy_pct": 41.8,
       "pct_52w": 64.0,
@@ -889,10 +889,10 @@
       "label": "Invesco 农产品ETF",
       "unit": "USD",
       "price": 25.43,
-      "chg_1d_pct": 0.02,
+      "chg_1d_pct": 0.0,
       "chg_1m_pct": 0.4,
       "yoy_pct": 2.2,
-      "pct_52w": 1.1,
+      "pct_52w": 1.0,
       "as_of": "2027-01-01",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/DBA"
@@ -902,7 +902,7 @@
       "label": "VanEck 全球农业股ETF",
       "unit": "USD",
       "price": 77.39,
-      "chg_1d_pct": -0.29,
+      "chg_1d_pct": -0.3,
       "chg_1m_pct": 1.8,
       "yoy_pct": 12.7,
       "pct_52w": 34.9,
@@ -914,11 +914,11 @@
       "symbol": "CANE",
       "label": "Teucrium 白糖ETF",
       "unit": "USD",
-      "price": 10.41,
-      "chg_1d_pct": 0.14,
+      "price": 10.4,
+      "chg_1d_pct": 0.0,
       "chg_1m_pct": -4.6,
       "yoy_pct": 11.2,
-      "pct_52w": 40.9,
+      "pct_52w": 40.5,
       "as_of": "2027-01-01",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/CANE"
@@ -927,11 +927,11 @@
       "symbol": "CORN",
       "label": "Teucrium 玉米ETF",
       "unit": "USD",
-      "price": 16.87,
-      "chg_1d_pct": -0.24,
+      "price": 16.9,
+      "chg_1d_pct": -0.06,
       "chg_1m_pct": -1.1,
       "yoy_pct": -5.0,
-      "pct_52w": 12.4,
+      "pct_52w": 13.2,
       "as_of": "2027-01-01",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/CORN"
@@ -940,11 +940,11 @@
       "symbol": "SOYB",
       "label": "Teucrium 大豆ETF",
       "unit": "USD",
-      "price": 26.57,
-      "chg_1d_pct": 0.57,
+      "price": 26.56,
+      "chg_1d_pct": 0.53,
       "chg_1m_pct": 2.2,
       "yoy_pct": 14.5,
-      "pct_52w": 75.1,
+      "pct_52w": 74.9,
       "as_of": "2027-01-01",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/SOYB"
@@ -953,11 +953,11 @@
       "symbol": "WEAT",
       "label": "Teucrium 小麦ETF",
       "unit": "USD",
-      "price": 20.04,
-      "chg_1d_pct": -0.64,
+      "price": 20.02,
+      "chg_1d_pct": -0.74,
       "chg_1m_pct": -1.8,
       "yoy_pct": 3.4,
-      "pct_52w": 3.7,
+      "pct_52w": 3.5,
       "as_of": "2027-01-01",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/WEAT"
@@ -971,7 +971,7 @@
       "chg_1m_pct": 1.8,
       "yoy_pct": 4.2,
       "pct_52w": 62.0,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/USDBRL%3DX"
     },
@@ -980,11 +980,11 @@
       "label": "美元/马币林吉特",
       "unit": "MYR",
       "price": 4.177,
-      "chg_1d_pct": 0.32,
+      "chg_1d_pct": 0.0,
       "chg_1m_pct": 0.6,
       "yoy_pct": 1.5,
       "pct_52w": 50.0,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/USDMYR%3DX"
     },
@@ -997,7 +997,7 @@
       "chg_1m_pct": 0.2,
       "yoy_pct": 0.4,
       "pct_52w": 55.0,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/USDCNY%3DX"
     },
@@ -1005,12 +1005,12 @@
       "symbol": "DX-Y.NYB",
       "label": "美元指数 DXY",
       "unit": "pts",
-      "price": 107.47,
-      "chg_1d_pct": 0.46,
+      "price": 107.44,
+      "chg_1d_pct": -0.04,
       "chg_1m_pct": 0.5,
       "yoy_pct": 1.2,
       "pct_52w": 58.0,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "status": "live",
       "source_url": "https://finance.yahoo.com/quote/DX-Y.NYB"
     }
@@ -1083,10 +1083,10 @@
     },
     "mississippi": {
       "name": "密西西比河（孟菲斯站）",
-      "metric": "7.78 ft · 422.0 kcfs",
+      "metric": "7.66 ft · 419.0 kcfs",
       "alert": "低水位后回升至均值上方（Q3驳船费曾同比+34%）",
       "level": "green",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "status": "live",
       "source_url": "https://water.noaa.gov/gauges/memt1"
     },
@@ -2045,7 +2045,7 @@
       "title": "一、气候水文证伪阀",
       "level": "amber",
       "status_label": "拐点监控中",
-      "current_metric": "BoM 30日SOI -9.9 · 次表层热含量 +2.43°C · JAS拉尼娜概率 51%",
+      "current_metric": "BoM 30日SOI -9.9 · 次表层热含量 +1.58°C · JAS拉尼娜概率 51%",
       "threshold": "30日SOI连续4周 > -4 减半热带多头；JAS拉尼娜概率 > 65% 止盈大米白糖并切向玉米大豆",
       "action": "次表层暖水体积环比萎缩超30%，确认海洋峰值临近，按计划准备春季减仓大米/白糖与Q2切换玉米大豆。"
     },
