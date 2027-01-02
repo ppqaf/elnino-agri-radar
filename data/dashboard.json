@@ -2,8 +2,8 @@
   "meta": {
     "app_name": "厄尔尼诺农产品投资监测雷达 (AEIT)",
     "version": "1.1.0",
-    "generated_at_utc": "2027-01-02T06:51:49Z",
-    "generated_at_cst": "2027-01-02 14:51 CST",
+    "generated_at_utc": "2027-01-02T18:59:50Z",
+    "generated_at_cst": "2027-01-03 02:59 CST",
     "report_baseline_date": "2026-12-22",
     "live_engines_ok": 13,
     "live_engines_total": 13,
@@ -467,8 +467,8 @@
       "source_name": "NOAA CPC Subsurface Heat Content (0-300m)",
       "source_url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ocean/index/heat_content_index.txt",
       "as_of": "2026-12",
-      "eq_180_100w": 1.58,
-      "eq_all": 0.95,
+      "eq_180_100w": 1.55,
+      "eq_all": 0.92,
       "peak_recent": 2.93,
       "series": [
         {
@@ -575,9 +575,9 @@
         },
         {
           "date": "2026-12",
-          "eq_all": 0.95,
-          "eq_180_100w": 1.58,
-          "eq_160e_80w": 1.59
+          "eq_all": 0.92,
+          "eq_180_100w": 1.55,
+          "eq_160e_80w": 1.55
         }
       ]
     },
@@ -1083,7 +1083,7 @@
     },
     "mississippi": {
       "name": "密西西比河（孟菲斯站）",
-      "metric": "7.19 ft · 411.0 kcfs",
+      "metric": "6.91 ft · 406.0 kcfs",
       "alert": "低水位后回升至均值上方（Q3驳船费曾同比+34%）",
       "level": "green",
       "as_of": "2027-01-02",
@@ -2045,7 +2045,7 @@
       "title": "一、气候水文证伪阀",
       "level": "amber",
       "status_label": "拐点监控中",
-      "current_metric": "BoM 30日SOI -9.9 · 次表层热含量 +1.58°C · JAS拉尼娜概率 51%",
+      "current_metric": "BoM 30日SOI -9.9 · 次表层热含量 +1.55°C · JAS拉尼娜概率 51%",
       "threshold": "30日SOI连续4周 > -4 减半热带多头；JAS拉尼娜概率 > 65% 止盈大米白糖并切向玉米大豆",
       "action": "次表层暖水体积环比萎缩超30%，确认海洋峰值临近，按计划准备春季减仓大米/白糖与Q2切换玉米大豆。"
     },
@@ -2079,9 +2079,9 @@
   ],
   "intelligence": [
     {
-      "title": "NOAA CPC 官方诊断：El Niño Advisory（2027 Q1 维持强至极强 >81%，H2 转拉尼娜 ~51%）",
+      "title": "NOAA CPC官方诊断：厄尔尼诺预警（2027年第一季度维持强至极强>81%，H2转拉尼娜~51%）",
       "zh_tag": "官方气象定调 · NOAA CPC",
-      "summary": "A strong-to-very strong El Niño is likely through January-March 2027 (remaining greater than an 81% chance), before weakening through the Northern Hemisphere spring.",
+      "summary": "强到非常强的厄尔尼诺现象可能会持续到 2027 年 1 月至 3 月（可能性仍大于 81%），然后在北半球春季减弱。",
       "source": "NOAA CPC",
       "published": "2026-12-10",
       "category": "climate",
@@ -2102,9 +2102,9 @@
       "pinned": true
     },
     {
-      "title": "What You Need to Know About Food Security and Climate Change",
+      "title": "关于粮食安全和气候变化您需要了解什么",
       "zh_tag": "世界银行 · 宏观与商品",
-      "summary": "Learn how climate change is affecting global food security today and what can we expect in the future.",
+      "summary": "了解气候变化如何影响当今的全球粮食安全以及我们对未来的期望。",
       "source": "World Bank Official",
       "published": "2022-10-17",
       "category": "institutional",
@@ -2113,9 +2113,9 @@
       "title_en": "What You Need to Know About Food Security and Climate Change"
     },
     {
-      "title": "Commodity Prices Expected to Drop Across the Board in 2015, Led by Energy Price declines",
+      "title": "在能源价格下跌的带动下，2015年大宗商品价格预计将全面下跌",
       "zh_tag": "世界银行 · 宏观与商品",
-      "summary": "Commodity Prices Expected to Drop Across the Board in 2015, Led by Energy Price declines",
+      "summary": "在能源价格下跌的带动下，2015年大宗商品价格预计将全面下跌",
       "source": "World Bank Official",
       "published": "2015-10-20",
       "category": "institutional",
@@ -2124,9 +2124,9 @@
       "title_en": "Commodity Prices Expected to Drop Across the Board in 2015, Led by Energy Price declines"
     },
     {
-      "title": "Severe Droughts Drive Food Prices Higher, Threatening the Poor",
+      "title": "严重干旱导致粮食价格上涨，威胁到穷人",
       "zh_tag": "世界银行 · 宏观与商品",
-      "summary": "World Bank says global food prices soared by 10 percent in July from a month ago from droughts and high temperatures in the U.S. and Eastern Europe",
+      "summary": "世界银行表示，由于美国和东欧的干旱和高温，7月份全球食品价格较一个月前飙升10%",
       "source": "World Bank Official",
       "published": "2012-08-30",
       "category": "institutional",
@@ -2135,9 +2135,9 @@
       "title_en": "Severe Droughts Drive Food Prices Higher, Threatening the Poor"
     },
     {
-      "title": "New Malawi Economic Monitor Calls for Commitment to Economic Reforms to Sustain the Emerging Recovery",
+      "title": "马拉维新经济监测报告呼吁致力于经济改革以维持正在出现的复苏",
       "zh_tag": "世界银行 · 宏观与商品",
-      "summary": "Malawi’s medium-term growth outlook is improving because of bold reforms undertaken by Government in 2023 to stabilize the economy, although other numerous downside risks related t",
+      "summary": "由于政府于 2023 年为稳定经济而采取的大胆改革，马拉维的中期增长前景正在改善，尽管其他众多下行风险与",
       "source": "World Bank Official",
       "published": "2024-02-27",
       "category": "institutional",
